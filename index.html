@@ -227,7 +227,7 @@ nav.main a:hover{background:rgb(255 255 255/.14)}
 .tmap{background:var(--alt)}
 .site{margin:0 0 40px;border-radius:26px;border:1px solid var(--line);background:linear-gradient(#183440,#122229 75%);overflow:hidden}
 .site-in{padding:18px 18px 0}
-.site svg{display:block;width:100%;height:auto}
+.site-in>svg{display:block;width:100%;height:auto}
 .site figcaption{padding:12px 20px 16px;font-size:14px;color:var(--muted);border-top:1px solid var(--line);background:rgb(0 0 0/.15)}
 .swipe{display:none}
 .pin{cursor:pointer;outline:none}
@@ -254,11 +254,23 @@ nav.main a:hover{background:rgb(255 255 255/.14)}
 .ti em{position:absolute;top:-7px;left:-7px;min-width:24px;height:24px;padding:0 5px;border-radius:12px;background:var(--acc);color:#fff;font:800 12px/24px system-ui,sans-serif;font-style:normal;text-align:center;border:2px solid var(--card)}
 .tgrid li.hl em,.tgrid li:target em{background:#e0a14a}
 .tx b{display:block;font-size:17px;line-height:1.25}
+.site-vp{position:relative}
+.swipe-hint{display:none}
 @media(max-width:700px){
   .site-in{overflow-x:auto;padding:14px 0 0 14px;scrollbar-width:thin}
-  .site svg{width:720px;max-width:none;padding-right:14px}
+  .site-in>svg{width:720px;max-width:none;padding-right:14px}
   .swipe{display:inline}
+  /* shadows on the side(s) that have more picture, plus a hint until the visitor swipes */
+  .site-vp::before,.site-vp::after{content:"";position:absolute;top:0;bottom:0;width:44px;z-index:1;pointer-events:none;opacity:0;transition:opacity .25s}
+  .site-vp::before{left:0;background:linear-gradient(90deg,rgb(8 18 22/.85),transparent)}
+  .site-vp::after{right:0;background:linear-gradient(-90deg,rgb(8 18 22/.85),transparent)}
+  .site-vp.more-l::before,.site-vp.more-r::after{opacity:1}
+  .swipe-hint{position:absolute;left:50%;bottom:14px;z-index:2;display:flex;align-items:center;gap:8px;padding:9px 16px 9px 12px;border-radius:999px;background:rgb(8 18 22/.9);border:1px solid rgb(255 255 255/.18);color:#fff;font-size:14px;font-weight:700;white-space:nowrap;pointer-events:none;transform:translateX(-50%);transition:opacity .35s;box-shadow:0 6px 18px rgb(0 0 0/.35)}
+  .swipe-hint .ic{width:22px;height:22px;color:var(--mint);animation:nudge 1.3s ease-in-out infinite}
+  .site.swiped .swipe-hint{opacity:0}
 }
+@keyframes nudge{0%,100%{transform:translateX(-5px)}50%{transform:translateX(5px)}}
+@media(prefers-reduced-motion:reduce){.swipe-hint .ic{animation:none}}
 @media(prefers-reduced-motion:reduce){.tgrid a{transition:none}.tgrid a:hover{transform:none}}
 .trades .wrap{width:100%}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
@@ -585,7 +597,7 @@ footer a:hover{color:#fff}
   <div class="wrap">
     <div class="head"><div><h2 id="h-site">Find your trade on the job site</h2><p class="lead">Tap a numbered pin to jump to that trade. Each card shows the coverage that trade usually carries.</p></div><a class="btn go" href="#quote">Quote for my trade</a></div>
     <figure class="site rv">
-      <div class="site-in">
+      <div class="site-vp"><div class="site-in">
       <svg viewBox="0 0 800 420" role="img" aria-labelledby="site-t">
         <title id="site-t">A house going up, with numbered pins on the work each trade does</title>
         <defs>
@@ -638,7 +650,7 @@ footer a:hover{color:#fff}
         <a class="pin" href="#t-pool" aria-label="13, Pools" style="--n:12"><title>Pools</title><circle cx="732" cy="380" r="17"/><text x="732" y="385.5">13</text></a>
         <a class="pin" href="#t-wash" aria-label="14, Pressure washing" style="--n:13"><title>Pressure washing</title><circle cx="212" cy="306" r="17"/><text x="212" y="311.5">14</text></a>
       </svg>
-      </div>
+      </div><div class="swipe-hint" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="m7 8-4 4 4 4M17 8l4 4-4 4M3 12h18"/></svg>Swipe to explore</div></div>
       <figcaption>Drawn as one house for clarity. We cover commercial jobs too.<span class="swipe"> Swipe to see the whole site.</span></figcaption>
     </figure>
 
@@ -1000,9 +1012,30 @@ footer a:hover{color:#fff}
     document.querySelector('.pin[href="#' + id + '"]')?.classList.toggle('hl', on);
     document.getElementById(id)?.classList.toggle('hl', on);
   };
-  // On phones the map scrolls sideways: open it centred on the house rather than the crane
+  // On phones the map scrolls sideways. Open it centred on the house, shade the sides that have
+  // more picture, and once the whole picture is on screen glide it right, left and back so people
+  // see it moves. The "Swipe to explore" badge stays until the visitor swipes it themselves.
   const sm = document.querySelector('.site-in');
-  if (sm) new IntersectionObserver(([e], o) => { if (e.isIntersecting) { sm.scrollLeft = (sm.scrollWidth - sm.clientWidth) * .45; o.disconnect(); } }).observe(sm);
+  if (sm) {
+    const vp = sm.parentElement, fig = sm.closest('.site');
+    let touched = false;
+    const edges = () => { const max = sm.scrollWidth - sm.clientWidth; vp.classList.toggle('more-l', sm.scrollLeft > 4); vp.classList.toggle('more-r', sm.scrollLeft < max - 4); };
+    for (const ev of ['pointerdown', 'touchstart', 'wheel']) sm.addEventListener(ev, () => { touched = true; }, { passive: true });
+    sm.addEventListener('scroll', () => { edges(); if (touched) fig.classList.add('swiped'); }, { passive: true });
+    new IntersectionObserver(([e], o) => { if (e.isIntersecting) { sm.scrollLeft = (sm.scrollWidth - sm.clientWidth) * .45; edges(); o.disconnect(); } }).observe(sm);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) new IntersectionObserver(async ([e], o) => {
+      if (!e.isIntersecting || sm.scrollWidth <= sm.clientWidth + 4) return;
+      o.disconnect();
+      const wait = ms => new Promise(r => setTimeout(r, ms));
+      await wait(900); // let the pins pop in first
+      const c = sm.scrollLeft, max = sm.scrollWidth - sm.clientWidth;
+      for (const x of [Math.min(max, c + 120), Math.max(0, c - 120), c]) {
+        if (touched) break;
+        sm.scrollTo({ left: x, behavior: 'smooth' });
+        await wait(750);
+      }
+    }, { threshold: .9 }).observe(sm);
+  }
   document.querySelectorAll('.pin, .tgrid li').forEach(el => {
     for (const [ev, on] of [['mouseenter', true], ['mouseleave', false], ['focusin', true], ['focusout', false]]) el.addEventListener(ev, () => pair(el, on));
   });
