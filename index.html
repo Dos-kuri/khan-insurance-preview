@@ -283,6 +283,81 @@ nav.main a:hover{background:rgb(255 255 255/.14)}
 .steps p{color:var(--muted);margin:0;font-size:16px}
 .steps li:not(:last-child)::after{content:"";position:absolute;top:58px;right:-20px;width:20px;height:2px;background:var(--teal)}
 
+/* how it works: illustrated timeline */
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.flow>li{position:relative;display:flex;flex-direction:column}
+.flow h3{font-family:var(--disp);font-size:24px;margin:22px 0 8px}
+.flow>li>p{color:var(--muted);font-size:16px;margin:0 0 16px}
+.node{position:relative;height:48px;margin-bottom:18px}
+.node span{position:relative;z-index:1;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:#fff;font:800 22px var(--disp);box-shadow:0 0 0 6px var(--bg)}
+.flow>li:not(:last-child) .node::before,.flow>li:not(:last-child) .node::after{content:"";position:absolute;top:22px;left:60px;right:-16px;height:4px;border-radius:2px}
+.flow>li:not(:last-child) .node::before{background:var(--line)}
+.flow>li:not(:last-child) .node::after{background:linear-gradient(90deg,var(--acc),#4f8fa3);transform-origin:left}
+.scene{height:212px;border-radius:22px;padding:18px;background:linear-gradient(160deg,#1d3a45,#152a32);border:1px solid var(--line);overflow:hidden}
+.tag{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:var(--teal-l);color:var(--mint);font-size:14px;font-weight:700}
+.tag .ic{width:17px;height:17px}
+/* scene 1: chat */
+.s-chat{display:flex;flex-direction:column;justify-content:center;gap:8px}
+.b{margin:0;max-width:84%;padding:8px 13px;border-radius:16px;font-size:14px;line-height:1.35}
+.b.in{align-self:flex-start;background:rgb(255 255 255/.09);border-bottom-left-radius:5px}
+.b.out{align-self:flex-end;background:var(--acc);color:#fff;border-bottom-right-radius:5px}
+/* scene 2: compare */
+.s-compare{display:flex;flex-direction:column;justify-content:center;gap:9px}
+.s-compare small{color:var(--muted);font-size:13px}
+.q{display:grid;grid-template-columns:76px minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 12px;border-radius:13px;background:rgb(255 255 255/.05);font-size:14px;border:1.5px solid transparent}
+.q b{font-weight:600}
+.q i{position:relative;height:8px;border-radius:4px;background:rgb(255 255 255/.08);overflow:hidden}
+.q i::after{content:"";position:absolute;top:0;bottom:0;left:0;width:var(--w);border-radius:4px;background:#4f8fa3;transform-origin:left}
+.q.best{border-color:var(--acc);background:rgb(58 125 76/.14)}
+.q.best i::after{background:linear-gradient(90deg,#4f8fa3,#5fbf7a)}
+.q em{display:inline-flex;align-items:center;gap:4px;font-style:normal;font-size:12px;font-weight:800;color:#bfe9cb}
+.q em .ic{width:14px;height:14px}
+.q:not(.best) em{display:none}
+.q:not(.best){grid-template-columns:76px minmax(0,1fr)}
+/* scene 3: certificate */
+.s-cert{display:grid;place-items:center;padding:16px 22px}
+.doc{position:relative;width:100%;max-width:300px;height:100%;padding:14px 16px;border-radius:10px;background:#f4f1ea;color:#2b2f33;font-size:13px;box-shadow:0 10px 24px rgb(0 0 0/.35);display:flex;flex-direction:column;gap:6px}
+.dh{font-family:var(--disp);font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding-bottom:6px;border-bottom:2px solid #3e6c7d;color:#1e3a45}
+.df{display:flex;gap:8px;font-weight:600}.df small{width:48px;color:#6b7378;font-weight:500}
+.ln{display:block;height:6px;width:var(--w);border-radius:3px;background:#d9d4c8}
+.stamp{position:absolute;right:12px;bottom:12px;display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border:3px solid #2f8f4c;border-radius:9px;color:#2f8f4c;font:800 15px var(--disp);letter-spacing:.06em;text-transform:uppercase;transform:rotate(-8deg)}
+.stamp .ic{width:16px;height:16px;stroke-width:3}
+/* checklist */
+.ready{margin-top:44px;padding:clamp(20px,3vw,30px);border-radius:26px;background:var(--card);border:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 32px;align-items:center}
+.ready h3{margin:0;font-family:var(--disp);font-size:24px}
+.ready-go{grid-column:2;grid-row:1}
+.ready ul{grid-column:1/-1;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 20px}
+.ready li{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:600;line-height:1.3}
+.ready li i{width:44px;height:44px;flex:none;border-radius:14px;display:grid;place-items:center;background:var(--night);color:var(--mint)}
+.ready-go{display:flex;flex-wrap:wrap;gap:10px}
+/* motion: the line fills, bubbles type in, bars grow, the stamp lands */
+.js-reveal .flow>li{opacity:0;transform:translateY(18px);transition:opacity .5s ease calc(var(--n) * .45s),transform .5s cubic-bezier(.2,.8,.2,1) calc(var(--n) * .45s)}
+.js-reveal .flow .node::after{transform:scaleX(0);transition:transform .5s ease calc(var(--n) * .45s + .35s)}
+.js-reveal .flow .b{opacity:0;transform:translateY(8px) scale(.96);transition:opacity .3s ease,transform .3s ease;transition-delay:calc(.35s + var(--k) * .42s)}
+.js-reveal .flow .q i::after{transform:scaleX(0);transition:transform .8s cubic-bezier(.2,.8,.2,1) calc(.75s + var(--k) * .15s)}
+.js-reveal .flow .q.best{border-color:transparent;transition:border-color .3s ease 1.6s,background .3s ease 1.6s;background:rgb(255 255 255/.05)}
+.js-reveal .flow .q em{opacity:0;transition:opacity .3s ease 1.6s}
+.js-reveal .flow .stamp{opacity:0;transform:rotate(-8deg) scale(1.8);transition:opacity .2s ease 1.9s,transform .35s cubic-bezier(.3,1.5,.5,1) 1.9s}
+.js-reveal .flow>li.in,.js-reveal .flow>li.in .b{opacity:1;transform:none}
+.js-reveal .flow>li.in .node::after,.js-reveal .flow>li.in .q i::after{transform:none}
+.js-reveal .flow>li.in .q.best{border-color:var(--acc);background:rgb(58 125 76/.14)}
+.js-reveal .flow>li.in .q em{opacity:1}
+.js-reveal .flow>li.in .stamp{opacity:1;transform:rotate(-8deg)}
+@media(max-width:900px){
+  .flow{grid-template-columns:minmax(0,1fr);gap:0}
+  .flow>li{padding:0 0 36px 68px}
+  .node{position:absolute;left:0;top:0;margin:0}
+  .flow h3{margin-top:18px}
+  .flow>li:not(:last-child) .node::before,.flow>li:not(:last-child) .node::after{display:none}
+  .flow>li:not(:last-child)::before{content:"";position:absolute;left:22px;top:56px;bottom:6px;width:4px;border-radius:2px;background:linear-gradient(var(--acc),#4f8fa3)}
+  .scene{max-width:440px}
+  .flow>li{--n:0!important}
+  .ready{grid-template-columns:minmax(0,1fr)}
+  .ready-go{grid-column:1;grid-row:3}
+  .ready ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:480px){.ready ul{grid-template-columns:minmax(0,1fr)}.flow>li{padding-left:60px}}
+
 /* costs */
 .costs{background:var(--alt)}
 /* cost diagram: range bars, one scale per pricing method */
@@ -682,17 +757,62 @@ footer a:hover{color:#fff}
   </div>
 </section>
 
-<section class="band" id="how-it-works" data-page="how-it-works" aria-labelledby="h-how">
+<section class="band how" id="how-it-works" data-page="how-it-works" aria-labelledby="h-how">
   <div class="wrap">
-    <div class="head"><h2 id="h-how">Covered in three steps</h2><a class="btn go" href="#quote">Start step one</a></div>
-    <ol class="steps">
-      <li><div class="tile"><svg class="ic"><use href="#i-chat"/></svg></div><h3>Tell us about your work</h3><p>Your trade, crew size, vehicles and the contracts you're bidding. By phone or the quote form.</p></li>
-      <li><div class="tile"><svg class="ic"><use href="#i-scale"/></svg></div><h3>We compare carriers</h3><p>As an independent agency we shop several insurance companies and lay the options side by side.</p></li>
-      <li><div class="tile"><svg class="ic"><use href="#i-cert"/></svg></div><h3>Get back to work</h3><p>Bind coverage and get your certificate of insurance, usually the same day.</p></li>
+    <div class="head"><div><h2 id="h-how">Covered in three steps</h2><p class="lead">One conversation, a side-by-side comparison, then your certificate in hand. Here's what each step looks like.</p></div><a class="btn go" href="#quote">Start step one</a></div>
+    <ol class="flow">
+      <li class="rv" style="--n:0">
+        <div class="node"><span>1</span></div>
+        <div class="scene s-chat" aria-hidden="true">
+          <p class="b in" style="--k:0">What trade are you in?</p>
+          <p class="b out" style="--k:1">Roofing. 4 on the crew, 2 trucks.</p>
+          <p class="b in" style="--k:2">Any contracts you're bidding?</p>
+          <p class="b out" style="--k:3">A school re-roof in Pearland.</p>
+        </div>
+        <h3>Tell us about your work</h3>
+        <p>Your trade, crew size, vehicles and the contracts you're bidding. By phone or the quote form.</p>
+        <span class="tag"><svg class="ic"><use href="#i-phone"/></svg>By phone or online</span>
+      </li>
+      <li class="rv" style="--n:1">
+        <div class="node"><span>2</span></div>
+        <div class="scene s-compare" aria-hidden="true">
+          <small>How well each option fits your work</small>
+          <div class="q" style="--w:68%;--k:0"><b>Carrier A</b><i></i></div>
+          <div class="q best" style="--w:94%;--k:1"><b>Carrier B</b><i></i><em><svg class="ic"><use href="#i-check"/></svg>Best fit</em></div>
+          <div class="q" style="--w:52%;--k:2"><b>Carrier C</b><i></i></div>
+        </div>
+        <h3>We compare carriers</h3>
+        <p>As an independent agency we shop several insurance companies and lay the options side by side.</p>
+        <span class="tag"><svg class="ic"><use href="#i-scale"/></svg>Several carriers, side by side</span>
+      </li>
+      <li class="rv" style="--n:2">
+        <div class="node"><span>3</span></div>
+        <div class="scene s-cert" aria-hidden="true">
+          <div class="doc">
+            <b class="dh">Certificate of insurance</b>
+            <span class="df"><small>Insured</small>Your business</span>
+            <span class="df"><small>Holder</small>Your general contractor</span>
+            <span class="ln" style="--w:86%"></span><span class="ln" style="--w:72%"></span><span class="ln" style="--w:58%"></span>
+            <span class="stamp"><svg class="ic"><use href="#i-check"/></svg>Issued</span>
+          </div>
+        </div>
+        <h3>Get back to work</h3>
+        <p>Bind coverage and get your certificate of insurance, usually the same day.</p>
+        <span class="tag"><svg class="ic"><use href="#i-cert"/></svg>Certificate usually same day</span>
+      </li>
     </ol>
+    <div class="ready rv">
+      <h3>Have these handy for step one</h3>
+      <ul>
+        <li><i><svg class="ic"><use href="#i-hat"/></svg></i>Your trade and the work you do</li>
+        <li><i><svg class="ic"><use href="#tr-sub"/></svg></i>Crew size and yearly payroll</li>
+        <li><i><svg class="ic"><use href="#i-truck"/></svg></i>Vehicles you drive for work</li>
+        <li><i><svg class="ic"><use href="#i-bond"/></svg></i>Contracts you're bidding</li>
+      </ul>
+      <div class="ready-go"><a class="btn go" href="#quote">Start step one</a><a class="btn line" href="tel:+17133886681"><svg class="ic"><use href="#i-phone"/></svg>(713) 388-6681</a></div>
+    </div>
   </div>
 </section>
-
 <section class="band costs" id="cost-guide" data-page="cost-guide" aria-labelledby="h-cost">
   <div class="wrap">
     <div class="head"><div><h2 id="h-cost">What contractor insurance costs in Texas</h2><p class="lead">Some policies have a set yearly price. Others are a percentage of your payroll or job, so they're shown on their own scale. Each bar runs from a typical low price to a typical high one.</p></div><a class="btn go" href="#quote">Get your exact price</a></div>
