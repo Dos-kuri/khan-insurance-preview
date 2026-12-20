@@ -198,27 +198,60 @@ nav.main a:hover{background:rgb(255 255 255/.14)}
 .tiles .arr{width:20px;height:20px;flex:none;color:var(--blue);transition:transform .15s}
 .tiles a:hover .arr{transform:translateX(3px)}
 
-/* coverage bento */
+
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:40px}
 .head p{margin:0}
-.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.cov{display:flex;flex-direction:column;gap:8px;padding:26px;border-radius:26px;background:var(--alt);color:inherit;text-decoration:none;transition:transform .18s,box-shadow .18s}
-.cov:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgb(10 20 30/.14)}
-.cov .tile{width:52px;height:52px;border-radius:16px;background:var(--teal-l);color:var(--blue);display:grid;place-items:center;margin-bottom:8px}
-.cov p{color:var(--muted);font-size:15px;margin:0;flex:1}
-.cov b{font-size:15px;margin-top:8px}
-.cov .more{color:var(--blue);font-weight:700;font-size:15px;display:flex;gap:6px;align-items:center}
-.cov .more .ic{width:18px;height:18px}
-.cov.big{grid-column:span 2;grid-row:span 2;background:var(--night) url(video/roofing.jpg) center/cover;position:relative;isolation:isolate;color:#fff;justify-content:flex-end;min-height:420px}
-.cov.big::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(0deg,rgb(14 34 42/.95) 15%,rgb(14 34 42/.35));z-index:-1}
-.cov.big h3{font-family:var(--disp);font-size:clamp(32px,3.2vw,44px);font-weight:700;line-height:1}
-.cov.big p{color:rgb(255 255 255/.82);font-size:17px;flex:none;max-width:44ch}
-.cov.big .tile{background:var(--acc);color:var(--acc-ink)}
-.cov.big .more{color:var(--mint)}
-.cov.ask{background:var(--teal);color:#fff}
-.cov.ask p{color:#fff;opacity:.88}
-.cov.ask .tile{background:#fff;color:var(--teal)}
-.cov.ask .more{color:#fff}
+/* coverage: the contractor package, grouped by what each policy protects */
+.r-others{--c:#4f8fa3}.r-crew{--c:#3a7d4c}.r-gear{--c:#c98a3a}.r-proj{--c:#b5705a}.r-deal{--c:#8b8fa8}
+.pkg{display:flex;flex-direction:column;gap:12px}
+.pkg-row{display:grid;grid-template-columns:230px minmax(0,1fr);gap:12px;align-items:stretch}
+.pkg-l{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:20px;background:var(--card);border:1px solid var(--line);box-shadow:inset 4px 0 0 var(--c)}
+.pkg-l i{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff}
+.pkg-l i .ic{width:22px;height:22px}
+.pkg-l b{display:block;font-family:var(--disp);font-size:19px;line-height:1.15}
+.pkg-l small{font-size:14px;color:var(--muted)}
+.pkg-b{display:flex;flex-direction:column;gap:8px;min-width:0}
+.pol-pair{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:8px}
+.pkg-b.pol-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.pol{display:flex;align-items:center;gap:14px;height:100%;padding:16px 18px;border-radius:18px;text-decoration:none;color:var(--ink);background:color-mix(in srgb,var(--c) 16%,var(--card));border:1px solid color-mix(in srgb,var(--c) 45%,transparent);transition:border-color .15s,background .15s}
+.pol>.ic:first-child{width:40px;height:40px;flex:none;padding:9px;border-radius:12px;background:var(--c);color:#fff}
+.pol span{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.pol b{font-size:17px}.pol small{font-size:14px;color:var(--muted);line-height:1.4}
+.pol em{font-style:normal;font-weight:700;font-size:14px;color:#f0b866;margin-top:4px}
+.pol .arr{width:20px;height:20px;flex:none;color:var(--muted);transition:transform .15s,color .15s}
+.pol:hover{border-color:var(--c);background:color-mix(in srgb,var(--c) 26%,var(--card))}
+.pol:hover .arr{transform:translateX(3px);color:var(--ink)}
+.pol.main{padding:20px 22px}.pol.main b{font-family:var(--disp);font-size:24px}
+.pol.umb{border-radius:44px 44px 14px 14px;border-style:dashed;border-width:1.5px;padding-inline:28px;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 30%,var(--card)),color-mix(in srgb,var(--c) 10%,var(--card)))}
+.wif{margin-top:clamp(36px,5vw,56px)}
+.wif-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 24px;margin-bottom:16px}
+.wif-h h3{font-family:var(--disp);font-size:clamp(26px,3vw,34px);margin:0}
+.wif-h p{margin:0;color:var(--muted);font-size:15px;max-width:52ch}
+.wif ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.wif li{display:flex;flex-direction:column;gap:14px;padding:18px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.wif .sc{display:flex;gap:12px;align-items:flex-start;font-weight:600;font-size:16px;line-height:1.35;flex:1}
+.wif .sc .ic{flex:none;width:22px;height:22px;color:#f0b866;margin-top:1px}
+.wif .to{position:relative;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 10px;border-radius:999px;background:var(--c);color:#fff;font-weight:700;font-size:14px}
+.wif .to .ic{width:17px;height:17px}
+.wif .to::before{content:"";position:absolute;left:20px;bottom:100%;width:2px;height:12px;background:var(--c)}
+/* motion: the package stacks up row by row; the umbrella drops on last */
+.js-reveal .pkg .pol{opacity:0;transform:translateY(14px);transition:opacity .4s ease calc(var(--n) * 70ms),transform .5s cubic-bezier(.2,.8,.2,1) calc(var(--n) * 70ms),border-color .15s,background .15s}
+.js-reveal .pkg .pol.umb{transform:translateY(-22px);transition-delay:.6s,.6s,0s,0s}
+.js-reveal .pkg .pol.in{opacity:1;transform:none}
+.js-reveal .wif .to{opacity:0;transform:translateX(-10px);transition:opacity .35s ease .45s,transform .45s cubic-bezier(.2,.8,.2,1) .45s}
+.js-reveal .wif li.in .to{opacity:1;transform:none}
+@media(max-width:1000px){.wif ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){
+  .pkg{gap:20px}
+  .pkg-row{grid-template-columns:minmax(0,1fr);gap:8px}
+  .pkg-l{padding:0;background:none;border:0;box-shadow:none}
+  .pkg-l i{width:36px;height:36px}.pkg-l i .ic{width:18px;height:18px}
+  .pkg-l span{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .pol-pair,.pkg-b.pol-pair{grid-template-columns:minmax(0,1fr)}
+  .js-reveal .pkg .pol{transition-delay:0s}
+}
+@media(max-width:600px){.wif ul{grid-template-columns:minmax(0,1fr)}.pol{padding:14px}.pol.main b{font-size:21px}}
+@media(prefers-reduced-motion:reduce){.pol,.pol .arr{transition:none}}
 
 /* trades video band */
 .trades{--shade:linear-gradient(0deg,rgb(14 34 42/.9),rgb(14 34 42/.55) 60%,rgb(14 34 42/.7));background-image:url(video/roofing.jpg);min-height:min(70svh,640px);display:flex;align-items:flex-end}
@@ -720,10 +753,10 @@ footer a:hover{color:#fff}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#000;color:#fff;padding:12px 18px;border-radius:14px;font-size:15px;z-index:40;max-width:calc(100% - 32px);display:none}
 
 @media(max-width:1240px){nav.main{display:none}.menu{display:block}.top .wrap{gap:4px}}
-@media(max-width:980px){.hero-in,.local .wrap,.split,.faq{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 24px}footer .wrap>div:first-child{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 28px;align-items:start}footer .wrap>div:first-child>*{grid-column:2}footer .wrap>div:first-child>.brand{grid-column:1;grid-row:1/span 2}footer .wrap>div:first-child>p{margin-top:0!important}.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:20px}.stats .wrap>div:nth-child(3){border:0}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:minmax(0,1fr)}.steps li::after{display:none}.hero{padding-top:130px}.local .wrap{padding-block:24px}}
+@media(max-width:980px){.hero-in,.local .wrap,.split,.faq{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 24px}footer .wrap>div:first-child{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 28px;align-items:start}footer .wrap>div:first-child>*{grid-column:2}footer .wrap>div:first-child>.brand{grid-column:1;grid-row:1/span 2}footer .wrap>div:first-child>p{margin-top:0!important}.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:20px}.stats .wrap>div:nth-child(3){border:0}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:minmax(0,1fr)}.steps li::after{display:none}.hero{padding-top:130px}.local .wrap{padding-block:24px}}
 @media(max-width:760px){.actions{display:none}.dock{display:grid}body{padding-bottom:76px}.toast{bottom:92px}.vctl{bottom:88px}}
 @media(max-width:600px){footer .wrap{gap:24px 14px}footer .wrap>div:first-child{display:block}footer .wrap>div:first-child>p{margin-top:14px!important}footer ul a{font-size:14px;line-height:1.35}.tiles{grid-template-columns:minmax(0,1fr)}.tiles a{padding:18px}.pager b{font-size:16px}.pager small{font-size:12px}.pager a{gap:10px}}
-@media(max-width:600px){.bento{grid-template-columns:minmax(0,1fr)}.cov.big{grid-column:auto;grid-row:auto;min-height:360px}.fields,.svc{grid-template-columns:minmax(0,1fr)}.brand small{display:none}table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 16px;padding-inline-start:calc(8em + 16px);text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--muted);font:600 14px/1.6 system-ui,sans-serif}.mock{font-size:13px}}
+@media(max-width:600px){.fields,.svc{grid-template-columns:minmax(0,1fr)}.brand small{display:none}table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 16px;padding-inline-start:calc(8em + 16px);text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--muted);font:600 14px/1.6 system-ui,sans-serif}.mock{font-size:13px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cov,.btn,.tiles a,.tiles .arr{transition:none}.cov:hover,.btn:hover{transform:none}}
 </style>
 <script>addEventListener('DOMContentLoaded',()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}})</script>
@@ -904,22 +937,55 @@ footer a:hover{color:#fff}
   <div class="wrap">
     <div class="head">
       <div><h2 id="h-cov">Coverage for every part of the job</h2>
-      <p class="lead">Each policy has its own page: what it covers, what it doesn't, and what Texas contractors typically pay.</p></div>
+      <p class="lead">Each policy protects something different. Here's how they fit together. Tap one to see what it covers, what it doesn't, and what Texas contractors typically pay.</p></div>
+      <a class="btn line" href="tel:+17133886681"><svg class="ic"><use href="#i-phone"/></svg>Help me choose</a>
     </div>
-    <div class="bento">
-      <a class="cov big" href="/general-liability-insurance/"><div class="tile"><svg class="ic"><use href="#i-shield"/></svg></div><h3>General liability</h3><p>Third-party injury, property damage and completed operations. The policy nearly every contract, GC and permit office asks for.</p><b>From about $800 a year for $1M / $2M</b><span class="more">See general liability<svg class="ic"><use href="#i-arrow"/></svg></span></a>
-      <a class="cov" href="/workers-compensation-insurance/"><div class="tile"><svg class="ic"><use href="#i-hat"/></svg></div><h3>Workers' comp</h3><p>Medical bills and lost wages when someone on your crew is hurt.</p><span class="more">Learn more<svg class="ic"><use href="#i-arrow"/></svg></span></a>
-      <a class="cov" href="/commercial-auto-insurance/"><div class="tile"><svg class="ic"><use href="#i-truck"/></svg></div><h3>Commercial auto</h3><p>Trucks, vans and trailers you use for work.</p><span class="more">Learn more<svg class="ic"><use href="#i-arrow"/></svg></span></a>
-      <a class="cov" href="/builders-risk-insurance/"><div class="tile"><svg class="ic"><use href="#i-house"/></svg></div><h3>Builders risk</h3><p>The structure and materials while the project goes up.</p><span class="more">Learn more<svg class="ic"><use href="#i-arrow"/></svg></span></a>
-      <a class="cov" href="/contractor-bonds/"><div class="tile"><svg class="ic"><use href="#i-bond"/></svg></div><h3>Bonds</h3><p>License, performance and payment bonds to win bonded work.</p><span class="more">Learn more<svg class="ic"><use href="#i-arrow"/></svg></span></a>
-      <a class="cov" href="/commercial-umbrella-insurance/"><div class="tile"><svg class="ic"><use href="#i-umb"/></svg></div><h3>Umbrella</h3><p>Higher limits over liability and auto for bigger contracts.</p><span class="more">Learn more<svg class="ic"><use href="#i-arrow"/></svg></span></a>
-      <a class="cov" href="/contractors-equipment-insurance/"><div class="tile"><svg class="ic"><use href="#i-wrench"/></svg></div><h3>Tools &amp; equipment</h3><p>Tools and machinery on the job, in the truck or in storage.</p><span class="more">Learn more<svg class="ic"><use href="#i-arrow"/></svg></span></a>
-      <a class="cov" href="/commercial-property-insurance/"><div class="tile"><svg class="ic"><use href="#i-bldg"/></svg></div><h3>Property</h3><p>Your office, shop or yard against fire, wind and theft.</p><span class="more">Learn more<svg class="ic"><use href="#i-arrow"/></svg></span></a>
-      <a class="cov ask" href="tel:+17133886681"><div class="tile"><svg class="ic"><use href="#i-phone"/></svg></div><h3>Not sure what you need?</h3><p>Tell us about your work and we'll build the package.</p><span class="more">Call (713) 388-6681<svg class="ic"><use href="#i-arrow"/></svg></span></a>
+
+    <div class="pkg">
+      <div class="pkg-row r-others">
+        <div class="pkg-l rv"><i><svg class="ic"><use href="#tr-sub"/></svg></i><span><b>Other people</b><small>and their property</small></span></div>
+        <div class="pkg-b">
+          <a class="pol umb rv" href="/commercial-umbrella-insurance/" style="--n:0"><svg class="ic"><use href="#i-umb"/></svg><span><b>Umbrella</b><small>Higher limits on top of liability and auto, for bigger contracts</small></span><svg class="ic arr"><use href="#i-arrow"/></svg></a>
+          <div class="pol-pair">
+            <a class="pol main rv" href="/general-liability-insurance/" style="--n:1"><svg class="ic"><use href="#i-shield"/></svg><span><b>General liability</b><small>Injury and damage you cause to others. The policy nearly every contract, GC and permit office asks for.</small><em>From about $800 a year for $1M / $2M</em></span><svg class="ic arr"><use href="#i-arrow"/></svg></a>
+            <a class="pol rv" href="/commercial-auto-insurance/" style="--n:2"><svg class="ic"><use href="#i-truck"/></svg><span><b>Commercial auto</b><small>Trucks, vans and trailers you use for work</small></span><svg class="ic arr"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <div class="pkg-row r-crew">
+        <div class="pkg-l rv"><i><svg class="ic"><use href="#i-hat"/></svg></i><span><b>Your crew</b><small>when someone is hurt</small></span></div>
+        <div class="pkg-b"><a class="pol rv" href="/workers-compensation-insurance/" style="--n:3"><svg class="ic"><use href="#i-hat"/></svg><span><b>Workers' comp</b><small>Medical bills and lost wages when someone on your crew is hurt</small></span><svg class="ic arr"><use href="#i-arrow"/></svg></a></div>
+      </div>
+      <div class="pkg-row r-gear">
+        <div class="pkg-l rv"><i><svg class="ic"><use href="#i-wrench"/></svg></i><span><b>Your gear</b><small>and your shop</small></span></div>
+        <div class="pkg-b pol-pair">
+          <a class="pol rv" href="/contractors-equipment-insurance/" style="--n:4"><svg class="ic"><use href="#i-wrench"/></svg><span><b>Tools &amp; equipment</b><small>On the job, in the truck or in storage</small></span><svg class="ic arr"><use href="#i-arrow"/></svg></a>
+          <a class="pol rv" href="/commercial-property-insurance/" style="--n:5"><svg class="ic"><use href="#i-bldg"/></svg><span><b>Property</b><small>Office, shop or yard against fire, wind and theft</small></span><svg class="ic arr"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+      <div class="pkg-row r-proj">
+        <div class="pkg-l rv"><i><svg class="ic"><use href="#i-house"/></svg></i><span><b>The project</b><small>while it goes up</small></span></div>
+        <div class="pkg-b"><a class="pol rv" href="/builders-risk-insurance/" style="--n:6"><svg class="ic"><use href="#i-house"/></svg><span><b>Builders risk</b><small>The structure and materials during construction</small></span><svg class="ic arr"><use href="#i-arrow"/></svg></a></div>
+      </div>
+      <div class="pkg-row r-deal">
+        <div class="pkg-l rv"><i><svg class="ic"><use href="#i-bond"/></svg></i><span><b>Your contracts</b><small>to win bonded work</small></span></div>
+        <div class="pkg-b"><a class="pol rv" href="/contractor-bonds/" style="--n:7"><svg class="ic"><use href="#i-bond"/></svg><span><b>Bonds</b><small>License, performance and payment bonds</small></span><svg class="ic arr"><use href="#i-arrow"/></svg></a></div>
+      </div>
+    </div>
+
+    <div class="wif">
+      <div class="wif-h"><h3>What happens if&hellip;</h3><p>Common job-site problems and the policy that usually responds. Every claim depends on the policy's wording.</p></div>
+      <ul>
+        <li class="rv" style="--i:0"><span class="sc"><svg class="ic"><use href="#i-alert"/></svg>A homeowner trips over your extension cord</span><span class="to r-others"><svg class="ic"><use href="#i-shield"/></svg>General liability</span></li>
+        <li class="rv" style="--i:1"><span class="sc"><svg class="ic"><use href="#i-hat"/></svg>Your helper falls off a ladder</span><span class="to r-crew"><svg class="ic"><use href="#i-hat"/></svg>Workers' comp</span></li>
+        <li class="rv" style="--i:2"><span class="sc"><svg class="ic"><use href="#i-truck"/></svg>Your work truck rear-ends a car</span><span class="to r-others"><svg class="ic"><use href="#i-truck"/></svg>Commercial auto</span></li>
+        <li class="rv" style="--i:3"><span class="sc"><svg class="ic"><use href="#i-wrench"/></svg>Tools are stolen from the truck overnight</span><span class="to r-gear"><svg class="ic"><use href="#i-wrench"/></svg>Tools &amp; equipment</span></li>
+        <li class="rv" style="--i:4"><span class="sc"><svg class="ic"><use href="#i-house"/></svg>A storm damages the house before it's finished</span><span class="to r-proj"><svg class="ic"><use href="#i-house"/></svg>Builders risk</span></li>
+        <li class="rv" style="--i:5"><span class="sc"><svg class="ic"><use href="#i-scale"/></svg>A lawsuit runs past your liability limit</span><span class="to r-others"><svg class="ic"><use href="#i-umb"/></svg>Umbrella</span></li>
+      </ul>
     </div>
   </div>
 </section>
-
 <section class="trades vid band" id="trades" data-page="trades" aria-labelledby="h-tr">
   <video muted loop playsinline preload="none" data-src="video/roofing" aria-hidden="true"></video>
   <div class="wrap">
