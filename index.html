@@ -407,6 +407,89 @@ nav.main a:hover{background:rgb(255 255 255/.14)}
 .agent .av{width:84px;height:84px;border-radius:50%;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;font-family:var(--disp);font-size:40px;font-weight:800}
 .agent p{color:rgb(255 255 255/.8);margin:0}
 
+/* client services: illustrated service cards */
+.svc2{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.svc2>li>a{display:flex;flex-direction:column;height:100%;padding:16px 16px 20px;border-radius:24px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;transition:border-color .15s,transform .15s}
+.svc2>li>a:hover{border-color:#e0a14a;transform:translateY(-3px)}
+.svc2 p{margin:8px 0 14px;font-size:15px;color:var(--muted)}
+.st{display:flex;align-items:center;gap:12px}
+.st>i{width:42px;height:42px;flex:none;border-radius:13px;display:grid;place-items:center;background:var(--night);color:var(--mint)}
+.st b{font-family:var(--disp);font-size:20px;line-height:1.15}
+.st .arr{margin-left:auto;width:20px;height:20px;color:var(--muted);transition:transform .15s,color .15s}
+.svc2>li>a:hover .arr{transform:translateX(3px);color:#e0a14a}
+.mini{height:150px;margin-bottom:16px;border-radius:18px;padding:14px;display:grid;place-items:center;overflow:hidden;background:linear-gradient(160deg,#1d3a45,#152a32)}
+/* certificate */
+.mdoc{position:relative;width:100%;max-width:220px;padding:10px 12px;border-radius:8px;background:#f4f1ea;color:#2b2f33;font-size:12px;display:flex;flex-direction:column;gap:5px;box-shadow:0 8px 20px rgb(0 0 0/.35)}
+.mdoc b{font-family:var(--disp);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#1e3a45;padding-bottom:5px;border-bottom:2px solid #3e6c7d}
+.mdoc span{display:flex;gap:6px;font-weight:600}.mdoc small{width:74px;color:#6b7378;font-weight:500}
+.mdoc .ln{height:5px}
+.mcheck{position:absolute;right:-10px;bottom:-10px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#2f8f4c;color:#fff;box-shadow:0 0 0 4px #1a3540}
+.mcheck .ic{width:20px;height:20px;stroke-width:3}
+/* payment */
+.mbill{width:100%;max-width:220px;padding:14px;border-radius:14px;background:linear-gradient(135deg,#3e6c7d,#1e3a45);color:#fff;display:flex;flex-direction:column;gap:9px;box-shadow:0 8px 20px rgb(0 0 0/.3)}
+.mbill .r{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600}
+.mbill small{color:rgb(255 255 255/.65);font-weight:500}
+.paystate{position:relative;display:inline-grid}
+.paystate>span{grid-area:1/1;display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800}
+.due{background:rgb(224 161 74/.2);color:#f0b866}
+.paid{background:#2f8f4c;color:#fff;opacity:0}
+.paid .ic{width:13px;height:13px;stroke-width:3}
+.pbar{display:block;height:6px;border-radius:3px;background:rgb(255 255 255/.15);position:relative;overflow:hidden}
+.pbar::after{content:"";position:absolute;inset:0;border-radius:3px;background:#5fbf7a;transform-origin:left}
+/* claim tracker */
+.trk{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;font-size:14px;font-weight:600;width:100%;max-width:220px}
+.trk li{position:relative;display:flex;align-items:center;gap:10px}
+.trk li:not(:last-child)::after{content:"";position:absolute;left:12px;top:26px;height:12px;width:2px;background:rgb(255 255 255/.15)}
+.trk i{width:26px;height:26px;flex:none;border-radius:50%;display:grid;place-items:center;background:#2f8f4c;color:#fff}
+.trk .ic{width:14px;height:14px;stroke-width:3}
+/* address */
+.addr{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:14px;font-weight:600}
+.addr>span{position:relative;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:10px}
+.addr .ic{width:16px;height:16px}
+.addr .old{color:var(--muted);background:rgb(255 255 255/.05)}
+.addr .old i{position:absolute;left:30px;right:10px;top:50%;height:2px;background:#e0a14a;transform-origin:left}
+.addr .new{background:rgb(58 125 76/.2);color:#c9efd6;box-shadow:inset 0 0 0 1.5px #3a7d4c}
+.addr .new .ic{color:#5fbf7a}
+.addr .dn{transform:rotate(90deg);color:var(--muted)}
+/* claim call-out + agent */
+.cl-row{margin-top:24px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:16px}
+.claim-now{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 20px;align-content:center;padding:clamp(22px,3vw,32px);border-radius:28px;background:linear-gradient(135deg,rgb(224 161 74/.16),rgb(224 161 74/.04));border:1px solid rgb(224 161 74/.4)}
+.claim-now h3{font-family:var(--disp);font-size:26px;margin:4px 0 8px}
+.claim-now p{margin:0;color:var(--muted)}
+.cn-ic{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;background:#e0a14a;color:#1f1a12}
+.cn-ic .ic{width:28px;height:28px}
+.cn-go{grid-column:2;display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-top:6px}
+.btn.warn{background:#e0a14a;color:#1f1a12}.btn.warn:hover{background:#eab463}
+.cn-link{font-weight:700;color:#f0b866}
+.ag-top{display:flex;gap:18px;align-items:center}
+.ag-top h3{font-family:var(--disp);font-size:24px;margin:0 0 4px}
+.agent .av{flex:none}
+.ag-facts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ag-facts li{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600}
+.ag-facts .ic{width:20px;height:20px;color:var(--mint)}
+/* motion: each scene plays once its card scrolls in */
+.js-reveal .svc2 .mcheck{opacity:0;transform:scale(1.8);transition:opacity .2s ease .7s,transform .35s cubic-bezier(.3,1.5,.5,1) .7s}
+.js-reveal .svc2 .pbar::after{transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.8,.2,1) .5s}
+.js-reveal .svc2 .due{transition:opacity .25s ease 1.35s}
+.js-reveal .svc2 .paid{transform:scale(.6);transition:opacity .25s ease 1.35s,transform .35s cubic-bezier(.3,1.5,.5,1) 1.35s}
+.js-reveal .svc2 .trk li{opacity:.3;transition:opacity .3s ease calc(.5s + var(--k) * .45s)}
+.js-reveal .svc2 .trk i{transform:scale(0);transition:transform .35s cubic-bezier(.3,1.5,.5,1) calc(.5s + var(--k) * .45s)}
+.js-reveal .svc2 .addr .old i{transform:scaleX(0);transition:transform .45s ease .6s}
+.js-reveal .svc2 .addr .new{opacity:0;transform:translateY(-8px);transition:opacity .35s ease 1.1s,transform .35s ease 1.1s}
+.js-reveal .svc2 li.in .mcheck,.js-reveal .svc2 li.in .paid,.js-reveal .svc2 li.in .trk li,.js-reveal .svc2 li.in .addr .new{opacity:1;transform:none}
+.js-reveal .svc2 li.in .pbar::after,.js-reveal .svc2 li.in .trk i,.js-reveal .svc2 li.in .addr .old i{transform:none}
+.js-reveal .svc2 li.in .due{opacity:0}
+.svc2 .paid{opacity:0}.svc2 .due{opacity:1}
+html:not(.js-reveal) .svc2 .paid{opacity:1}html:not(.js-reveal) .svc2 .due{opacity:0}
+@media(max-width:1100px){.svc2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.cl-row{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+  .svc2{grid-template-columns:minmax(0,1fr)}
+  .claim-now{grid-template-columns:minmax(0,1fr)}.cn-go{grid-column:1}
+  .ag-top{flex-direction:column;align-items:flex-start;gap:14px}.agent .av{width:64px;height:64px;font-size:30px}
+}
+@media(prefers-reduced-motion:reduce){.svc2>li>a,.svc2 .arr{transition:none}.svc2>li>a:hover{transform:none}}
+
 /* local + contact video band */
 .local{--shade:linear-gradient(90deg,rgb(14 34 42/.9),rgb(14 34 42/.55) 55%,rgb(14 34 42/.35)),linear-gradient(0deg,rgb(14 34 42/.6),transparent 50%);background-image:url(video/skyline.jpg)}
 .local .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,64px);align-items:center;min-height:min(80svh,760px)}
@@ -843,27 +926,54 @@ footer a:hover{color:#fff}
   </div>
 </section>
 
-<section class="band" id="clients" data-page="clients" aria-labelledby="h-cl">
-  <div class="wrap split">
-    <div>
-      <h2 id="h-cl">Already a client?</h2>
-      <p class="lead">The four things clients ask for most, one tap away.</p>
-      <div class="svc">
-        <a href="/request-a-certificate/"><svg class="ic"><use href="#i-cert"/></svg>Request a certificate</a>
-        <a href="/make-a-payment/"><svg class="ic"><use href="#i-card"/></svg>Make a payment</a>
-        <a href="/report-a-claim/"><svg class="ic"><use href="#i-alert"/></svg>Report a claim</a>
-        <a href="/change-of-address/"><svg class="ic"><use href="#i-move"/></svg>Update your address</a>
+<section class="band clients" id="clients" data-page="clients" aria-labelledby="h-cl">
+  <div class="wrap">
+    <div class="head"><div><h2 id="h-cl">Already a client?</h2><p class="lead">The four things clients ask for most, one tap away.</p></div><a class="btn line" href="tel:+17133886681"><svg class="ic"><use href="#i-phone"/></svg>Call your agent</a></div>
+    <ul class="svc2">
+      <li class="rv" style="--i:0"><a href="/request-a-certificate/">
+        <div class="mini m-cert" aria-hidden="true"><div class="mdoc"><b>Certificate of insurance</b><span><small>Holder</small>ABC Builders</span><span><small>Add'l insured</small>Yes</span><i class="ln" style="--w:80%"></i><i class="ln" style="--w:60%"></i><em class="mcheck"><svg class="ic"><use href="#i-check"/></svg></em></div></div>
+        <span class="st"><i><svg class="ic"><use href="#i-cert"/></svg></i><b>Request a certificate</b><svg class="ic arr"><use href="#i-arrow"/></svg></span>
+        <p>Send the holder's name and any wording the contract asks for.</p>
+        <span class="tag"><svg class="ic"><use href="#i-clock"/></svg>Same day; 24 hrs with additional insured</span>
+      </a></li>
+      <li class="rv" style="--i:1"><a href="/make-a-payment/">
+        <div class="mini m-pay" aria-hidden="true"><div class="mbill"><span class="r"><small>Policy</small>General liability</span><span class="r"><small>Status</small><span class="paystate"><span class="due">Due</span><span class="paid"><svg class="ic"><use href="#i-check"/></svg>Paid</span></span></span><i class="pbar"></i></div></div>
+        <span class="st"><i><svg class="ic"><use href="#i-card"/></svg></i><b>Make a payment</b><svg class="ic arr"><use href="#i-arrow"/></svg></span>
+        <p>Pay a premium or an installment and keep your coverage active.</p>
+        <span class="tag"><svg class="ic"><use href="#i-phone"/></svg>Online or by phone</span>
+      </a></li>
+      <li class="rv" style="--i:2"><a href="/report-a-claim/">
+        <div class="mini m-claim" aria-hidden="true"><ol class="trk"><li style="--k:0"><i><svg class="ic"><use href="#i-check"/></svg></i>Claim reported</li><li style="--k:1"><i><svg class="ic"><use href="#i-check"/></svg></i>Carrier notified</li><li style="--k:2"><i><svg class="ic"><use href="#i-check"/></svg></i>Adjuster assigned</li></ol></div>
+        <span class="st"><i><svg class="ic"><use href="#i-alert"/></svg></i><b>Report a claim</b><svg class="ic arr"><use href="#i-arrow"/></svg></span>
+        <p>Tell us what happened. We report it to the carrier and help you follow it through.</p>
+        <span class="tag"><svg class="ic"><use href="#i-chat"/></svg>We help from the first call</span>
+      </a></li>
+      <li class="rv" style="--i:3"><a href="/change-of-address/">
+        <div class="mini m-move" aria-hidden="true"><div class="addr"><span class="old"><svg class="ic"><use href="#i-pin"/></svg>1200 Old Mill Rd<i></i></span><svg class="ic dn"><use href="#i-arrow"/></svg><span class="new"><svg class="ic"><use href="#i-pin"/></svg>880 New Yard Dr</span></div></div>
+        <span class="st"><i><svg class="ic"><use href="#i-move"/></svg></i><b>Update your address</b><svg class="ic arr"><use href="#i-arrow"/></svg></span>
+        <p>Moved your office or yard? Keep your policies and certificates correct.</p>
+        <span class="tag"><svg class="ic"><use href="#i-cert"/></svg>Policies and certificates updated</span>
+      </a></li>
+    </ul>
+
+    <div class="cl-row">
+      <div class="claim-now rv">
+        <span class="cn-ic" aria-hidden="true"><svg class="ic"><use href="#i-alert"/></svg></span>
+        <div><h3>Accident or injury on a job?</h3><p>Call us first. We'll help you report it to the carrier and tell you what to write down and photograph while it's fresh.</p></div>
+        <div class="cn-go"><a class="btn warn" href="tel:+17133886681"><svg class="ic"><use href="#i-phone"/></svg>(713) 388-6681</a><a class="cn-link" href="/report-a-claim/">Or report it online</a></div>
       </div>
-    </div>
-    <div class="agent" id="about">
-      <div class="av" aria-hidden="true">SK</div>
-      <div><h3>Your agent, not a call center</h3>
-      <p>Sameer Khan is a licensed Texas commercial property and casualty agent with more than 20 years in insurance. The agency is independent, so it works for you, not for one insurance company.</p></div>
-      <a class="btn go" href="/about/" style="align-self:flex-start">About the agency</a>
+      <div class="agent rv" id="about" style="--i:1">
+        <div class="ag-top"><div class="av" aria-hidden="true">SK</div><div><h3>Your agent, not a call center</h3><p>Sameer Khan, licensed Texas commercial property and casualty agent.</p></div></div>
+        <ul class="ag-facts">
+          <li><svg class="ic"><use href="#i-clock"/></svg>20+ years in insurance</li>
+          <li><svg class="ic"><use href="#i-cert"/></svg>Licensed in Texas</li>
+          <li><svg class="ic"><use href="#i-scale"/></svg>Independent: works for you, not one insurer</li>
+        </ul>
+        <a class="btn go" href="/about/" style="align-self:flex-start">About the agency</a>
+      </div>
     </div>
   </div>
 </section>
-
 <section class="local vid band" id="service-areas" data-page="service-areas" aria-labelledby="h-loc">
   <video muted loop playsinline preload="none" data-src="video/skyline" aria-hidden="true"></video>
   <div class="wrap">
