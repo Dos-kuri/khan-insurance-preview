@@ -304,16 +304,16 @@ nav.main a:hover{background:rgb(255 255 255/.14)}
 /* scene 2: compare */
 .s-compare{display:flex;flex-direction:column;justify-content:center;gap:9px}
 .s-compare small{color:var(--muted);font-size:13px}
-.q{display:grid;grid-template-columns:76px minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 12px;border-radius:13px;background:rgb(255 255 255/.05);font-size:14px;border:1.5px solid transparent}
-.q b{font-weight:600}
-.q i{position:relative;height:8px;border-radius:4px;background:rgb(255 255 255/.08);overflow:hidden}
-.q i::after{content:"";position:absolute;top:0;bottom:0;left:0;width:var(--w);border-radius:4px;background:#4f8fa3;transform-origin:left}
-.q.best{border-color:var(--acc);background:rgb(58 125 76/.14)}
-.q.best i::after{background:linear-gradient(90deg,#4f8fa3,#5fbf7a)}
-.q em{display:inline-flex;align-items:center;gap:4px;font-style:normal;font-size:12px;font-weight:800;color:#bfe9cb}
-.q em .ic{width:14px;height:14px}
-.q:not(.best) em{display:none}
-.q:not(.best){grid-template-columns:76px minmax(0,1fr)}
+.cq{display:grid;grid-template-columns:76px minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 12px;border-radius:13px;background:rgb(255 255 255/.05);font-size:14px;border:1.5px solid transparent}
+.cq b{font-weight:600}
+.cq i{position:relative;height:8px;border-radius:4px;background:rgb(255 255 255/.08);overflow:hidden}
+.cq i::after{content:"";position:absolute;top:0;bottom:0;left:0;width:var(--w);border-radius:4px;background:#4f8fa3;transform-origin:left}
+.cq.best{border-color:var(--acc);background:rgb(58 125 76/.14)}
+.cq.best i::after{background:linear-gradient(90deg,#4f8fa3,#5fbf7a)}
+.cq em{display:inline-flex;align-items:center;gap:4px;font-style:normal;font-size:12px;font-weight:800;color:#bfe9cb}
+.cq em .ic{width:14px;height:14px}
+.cq:not(.best) em{display:none}
+.cq:not(.best){grid-template-columns:76px minmax(0,1fr)}
 /* scene 3: certificate */
 .s-cert{display:grid;place-items:center;padding:16px 22px}
 .doc{position:relative;width:100%;max-width:300px;height:100%;padding:14px 16px;border-radius:10px;background:#f4f1ea;color:#2b2f33;font-size:13px;box-shadow:0 10px 24px rgb(0 0 0/.35);display:flex;flex-direction:column;gap:6px}
@@ -334,14 +334,14 @@ nav.main a:hover{background:rgb(255 255 255/.14)}
 .js-reveal .flow>li{opacity:0;transform:translateY(18px);transition:opacity .5s ease calc(var(--n) * .45s),transform .5s cubic-bezier(.2,.8,.2,1) calc(var(--n) * .45s)}
 .js-reveal .flow .node::after{transform:scaleX(0);transition:transform .5s ease calc(var(--n) * .45s + .35s)}
 .js-reveal .flow .b{opacity:0;transform:translateY(8px) scale(.96);transition:opacity .3s ease,transform .3s ease;transition-delay:calc(.35s + var(--k) * .42s)}
-.js-reveal .flow .q i::after{transform:scaleX(0);transition:transform .8s cubic-bezier(.2,.8,.2,1) calc(.75s + var(--k) * .15s)}
-.js-reveal .flow .q.best{border-color:transparent;transition:border-color .3s ease 1.6s,background .3s ease 1.6s;background:rgb(255 255 255/.05)}
-.js-reveal .flow .q em{opacity:0;transition:opacity .3s ease 1.6s}
+.js-reveal .flow .cq i::after{transform:scaleX(0);transition:transform .8s cubic-bezier(.2,.8,.2,1) calc(.75s + var(--k) * .15s)}
+.js-reveal .flow .cq.best{border-color:transparent;transition:border-color .3s ease 1.6s,background .3s ease 1.6s;background:rgb(255 255 255/.05)}
+.js-reveal .flow .cq em{opacity:0;transition:opacity .3s ease 1.6s}
 .js-reveal .flow .stamp{opacity:0;transform:rotate(-8deg) scale(1.8);transition:opacity .2s ease 1.9s,transform .35s cubic-bezier(.3,1.5,.5,1) 1.9s}
 .js-reveal .flow>li.in,.js-reveal .flow>li.in .b{opacity:1;transform:none}
-.js-reveal .flow>li.in .node::after,.js-reveal .flow>li.in .q i::after{transform:none}
-.js-reveal .flow>li.in .q.best{border-color:var(--acc);background:rgb(58 125 76/.14)}
-.js-reveal .flow>li.in .q em{opacity:1}
+.js-reveal .flow>li.in .node::after,.js-reveal .flow>li.in .cq i::after{transform:none}
+.js-reveal .flow>li.in .cq.best{border-color:var(--acc);background:rgb(58 125 76/.14)}
+.js-reveal .flow>li.in .cq em{opacity:1}
 .js-reveal .flow>li.in .stamp{opacity:1;transform:rotate(-8deg)}
 @media(max-width:900px){
   .flow{grid-template-columns:minmax(0,1fr);gap:0}
@@ -510,13 +510,109 @@ html:not(.js-reveal) .svc2 .paid{opacity:1}html:not(.js-reveal) .svc2 .due{opaci
 .tbd{opacity:.65;font-style:italic;border-bottom:1.5px dashed rgb(255 255 255/.4)}
 
 /* faq */
-.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px)}
-details.q{border-bottom:1px solid var(--line)}
-details.q summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:68px;padding:12px 0;font-weight:700;font-size:18px}
-details.q summary::-webkit-details-marker{display:none}
-details.q summary::after{content:"+";font-size:30px;font-weight:300;color:var(--blue);flex:none;line-height:1}
-details.q[open] summary::after{content:"\2212"}
-details.q p{color:var(--muted);margin:0 0 22px;max-width:68ch}
+/* FAQ: topic filter, icon questions, a picture in every answer */
+.faq2{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(24px,5vw,64px);align-items:start}
+.fq-side{position:sticky;top:96px;display:flex;flex-direction:column;gap:24px}
+.fq-head .lead{margin-bottom:18px}
+.fq-topics{display:flex;flex-wrap:wrap;gap:8px}
+.fq-topics button{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s}
+.fq-topics button .ic{width:17px;height:17px;color:var(--mint)}
+.fq-topics button span{min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:rgb(255 255 255/.08);font-size:12px;font-weight:800;display:grid;place-items:center}
+.fq-topics button:hover{border-color:#4a8396}
+.fq-topics button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.fq-topics button[aria-pressed=true] .ic{color:#fff}
+.fq-topics button[aria-pressed=true] span{background:rgb(0 0 0/.2)}
+.fq-ask{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 16px;align-items:center;padding:22px;border-radius:24px;background:var(--night)}
+.fq-ask .av{width:56px;height:56px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font:800 24px var(--disp)}
+.fq-ask b{font-size:17px}.fq-ask p{margin:2px 0 0;font-size:14px;color:rgb(255 255 255/.75)}
+.fq-ask .btn{grid-column:1/-1;justify-self:start}
+.fq-list{display:flex;flex-direction:column;gap:12px}
+.fq{border-radius:22px;background:var(--card);border:1px solid var(--line);transition:border-color .2s}
+.fq[hidden]{display:none}
+.fq[open]{border-color:#3e6c7d}
+.fq summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;min-height:76px;padding:14px 18px;font-weight:700;font-size:18px;line-height:1.3}
+.fq summary::-webkit-details-marker{display:none}
+.fq summary>span{flex:1}
+.fi{width:44px;height:44px;flex:none;border-radius:14px;display:grid;place-items:center;background:var(--night);color:var(--mint)}
+.fi .ic{width:22px;height:22px}
+.pm{position:relative;width:34px;height:34px;flex:none;border-radius:50%;background:rgb(255 255 255/.06)}
+.pm::before,.pm::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2px;margin:-1px 0 0 -7px;border-radius:1px;background:var(--mint);transition:transform .25s}
+.pm::after{transform:rotate(90deg)}
+.fq[open] .pm{background:var(--acc)}.fq[open] .pm::before,.fq[open] .pm::after{background:#fff}
+.fq[open] .pm::after{transform:rotate(0)}
+.fa{padding:0 20px 22px 78px}
+.fa>p{color:var(--muted);margin:0 0 16px;max-width:64ch}
+.fl{display:block;margin-bottom:8px;font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.fmore{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-weight:700;color:var(--mint);text-decoration:none}
+.fmore .ic{width:18px;height:18px;transition:transform .15s}.fmore:hover .ic{transform:translateX(3px)}
+/* answer pictures */
+.who{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.who li{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:12px;background:var(--teal-l);font-size:14px;font-weight:600}
+.who .ic{width:17px;height:17px;color:var(--mint)}
+.who li.must{background:rgb(58 125 76/.2);box-shadow:inset 0 0 0 1.5px var(--acc)}
+.frange{display:flex;flex-direction:column;gap:8px;padding:14px 16px;border-radius:16px;background:rgb(255 255 255/.04)}
+.fr-row{display:grid;grid-template-columns:86px minmax(0,1fr) 130px;gap:12px;align-items:center;font-size:14px}
+.fr-row small{color:var(--muted);font-weight:600}
+.fr-row>b{text-align:right;font-family:var(--disp);font-size:16px;white-space:nowrap}
+.fr-t{position:relative;height:14px;border-radius:7px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 31.25%),rgb(255 255 255/.05)}
+.fr-b{position:absolute;top:0;bottom:0;left:var(--a);width:calc(var(--b) - var(--a));border-radius:7px;background:linear-gradient(90deg,#4f8fa3,var(--acc));transform-origin:left}
+.fr-b.x{background:linear-gradient(90deg,#c98a3a,#e0a14a)}
+.fr-s{font-size:12px;color:var(--muted)}.fr-s>div{position:relative;height:16px}
+.fr-s span{position:absolute;left:var(--x);transform:translateX(-50%)}.fr-s span:first-child{transform:none}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vs>div{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border-radius:16px}
+.vs small{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.vs b{font-family:var(--disp);font-size:20px}.vs span{font-size:14px;color:var(--muted)}
+.vs-a{background:rgb(255 255 255/.04)}
+.vs-b{background:rgb(58 125 76/.16);box-shadow:inset 0 0 0 1.5px var(--acc)}.vs-b b{color:#c9efd6}
+.times{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.times>div{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:center;padding:14px 16px;border-radius:16px;background:var(--teal-l)}
+.times .ic{grid-row:span 2;width:28px;height:28px;color:var(--mint)}
+.times small{font-size:13px;color:var(--muted)}.times b{font-family:var(--disp);font-size:22px}
+.gaps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.gaps li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;background:rgb(255 255 255/.04);font-size:15px;font-weight:600}
+.gx{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgb(240 138 126/.16);color:var(--tagline);font-size:20px;line-height:1}
+.gto{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:rgb(58 125 76/.2);color:#c9efd6;font-size:13px;font-weight:700;white-space:nowrap}
+.gto .ic{width:15px;height:15px}
+.gto.none{background:rgb(255 255 255/.06);color:var(--muted)}
+.fan{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 16px;border-radius:16px;background:rgb(255 255 255/.04)}
+.fn{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:72px;padding:10px 14px;border-radius:14px;background:var(--teal-l);font-weight:700;font-size:15px;text-align:center;line-height:1.15}
+.fn.us{background:var(--night);color:var(--mint)}.fn small{font-size:11px;font-weight:600;color:rgb(255 255 255/.6)}
+.fa-ar{width:28px;height:2px;background:#4a8396;position:relative}
+.fa-ar::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:7px solid #4a8396;border-right:0}
+.fc{display:flex;flex-direction:column;gap:6px}
+.fc>span{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:10px;background:rgb(255 255 255/.06);font-size:13px;font-weight:600}
+.fc .best{background:rgb(58 125 76/.25);color:#c9efd6;box-shadow:inset 0 0 0 1.5px var(--acc)}
+.fc .ic{width:14px;height:14px;stroke-width:3}
+/* smooth open where the browser supports it; plain open/close elsewhere */
+@supports selector(::details-content){
+  :root{interpolate-size:allow-keywords}
+  .fq::details-content{block-size:0;overflow:hidden;transition:block-size .3s ease,content-visibility .3s allow-discrete}
+  .fq[open]::details-content{block-size:auto}
+}
+.fq[open] .fr-b{animation:grow .7s cubic-bezier(.2,.8,.2,1) both}
+.fq[open] .fr-b.x{animation-delay:.15s}
+@keyframes grow{from{transform:scaleX(0)}}
+@media(max-width:900px){
+  .faq2{grid-template-columns:minmax(0,1fr)}
+  .fq-side{display:contents}
+  .fq-head{order:1}.fq-list{order:2}.fq-ask{order:3}
+  .fq-topics{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:2px 16px 6px;scrollbar-width:none}
+  .fq-topics button{flex:none}
+}
+@media(max-width:600px){
+  .fq summary{gap:12px;padding:12px 14px;font-size:17px}
+  .fi{width:38px;height:38px;border-radius:12px}
+  .fa{padding:0 16px 18px}
+  .vs,.times{grid-template-columns:1fr}
+  .fr-row{grid-template-columns:78px minmax(0,1fr);row-gap:4px;column-gap:10px}
+  .fr-row small{font-size:13px;white-space:nowrap}
+  .fr-row>b{grid-column:2;text-align:left;font-size:14px}
+  .fr-s>b{display:none}
+  .gaps li{grid-template-columns:28px minmax(0,1fr)}
+  .gto{grid-column:2;justify-self:start}
+}
+@media(prefers-reduced-motion:reduce){.fq[open] .fr-b{animation:none}.pm::before,.pm::after{transition:none}.fq::details-content{transition:none}}
 
 /* footer */
 footer{background:var(--night);color:#b9c4cf;font-size:15px}
@@ -588,6 +684,7 @@ footer a:hover{color:#fff}
 <symbol id="i-card" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6.5 15h4"/></symbol>
 <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20.5h20z"/><path d="M12 10v4.5M12 17.5v.01"/></symbol>
 <symbol id="i-move" viewBox="0 0 24 24"><path d="M3 11 12 3.5l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9 14.5h6M12.5 12l2.5 2.5-2.5 2.5"/></symbol>
+<symbol id="i-dollar" viewBox="0 0 24 24"><path d="M12 3v18M16.5 7.5c-.8-1.3-2.4-2-4.5-2-2.6 0-4.5 1.3-4.5 3.2 0 4.6 9 2.3 9 6.8 0 2-2 3.3-4.5 3.3-2.2 0-3.9-.8-4.7-2.3"/></symbol>
 <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
 <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 6.5 9 6.5 9-6.5"/></symbol>
 <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 4.5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></symbol>
@@ -860,9 +957,9 @@ footer a:hover{color:#fff}
         <div class="node"><span>2</span></div>
         <div class="scene s-compare" aria-hidden="true">
           <small>How well each option fits your work</small>
-          <div class="q" style="--w:68%;--k:0"><b>Carrier A</b><i></i></div>
-          <div class="q best" style="--w:94%;--k:1"><b>Carrier B</b><i></i><em><svg class="ic"><use href="#i-check"/></svg>Best fit</em></div>
-          <div class="q" style="--w:52%;--k:2"><b>Carrier C</b><i></i></div>
+          <div class="cq" style="--w:68%;--k:0"><b>Carrier A</b><i></i></div>
+          <div class="cq best" style="--w:94%;--k:1"><b>Carrier B</b><i></i><em><svg class="ic"><use href="#i-check"/></svg>Best fit</em></div>
+          <div class="cq" style="--w:52%;--k:2"><b>Carrier C</b><i></i></div>
         </div>
         <h3>We compare carriers</h3>
         <p>As an independent agency we shop several insurance companies and lay the options side by side.</p>
@@ -1010,20 +1107,71 @@ footer a:hover{color:#fff}
   </div>
 </section>
 
-<section class="band" id="faq" data-page="faq" aria-labelledby="h-faq">
-  <div class="wrap faq">
-    <div><h2 id="h-faq">Questions contractors ask us</h2><p class="lead">Don't see yours? Call (713) 388-6681 and ask.</p></div>
-    <div>
-      <details class="q"><summary>Is contractor insurance required in Texas?</summary><p>Texas has no single statewide insurance rule for every contractor, but many licensed trades, cities, permit offices and general contractors require proof of general liability, and every business vehicle needs auto liability coverage.</p></details>
-      <details class="q"><summary>How much does general liability cost for a Houston contractor?</summary><p>Most contractors pay about $800 to $3,500 a year for $1M/$2M limits. Higher-risk trades such as roofing can run $3,000 to $15,000 or more.</p></details>
-      <details class="q"><summary>Do I need workers' comp in Texas?</summary><p>Texas lets most private employers opt out of workers' comp, but many general contractors and all public projects require it. We can also explain non-subscriber options.</p></details>
-      <details class="q"><summary>How fast can I get a certificate of insurance?</summary><p>Standard certificates are usually issued the same day. Certificates naming an additional insured are usually ready within 24 hours.</p></details>
-      <details class="q"><summary>What doesn't general liability cover?</summary><p>Injuries to your own employees (that's workers' comp), your own tools and equipment (tools and equipment coverage) and the cost of redoing faulty work.</p></details>
-      <details class="q"><summary>Do you work with only one insurance company?</summary><p>No. We're an independent agency, so we compare several carriers and recommend the best fit for your trade and budget.</p></details>
+<section class="band faqs" id="faq" data-page="faq" aria-labelledby="h-faq">
+  <div class="wrap faq2">
+    <div class="fq-side">
+      <div class="fq-head">
+        <h2 id="h-faq">Questions contractors ask us</h2>
+        <p class="lead">Pick a topic, or open any question.</p>
+        <div class="fq-topics" role="group" aria-label="Show questions about">
+          <button type="button" data-t="all" aria-pressed="true">All<span>6</span></button>
+          <button type="button" data-t="rules" aria-pressed="false"><svg class="ic"><use href="#i-bond"/></svg>Rules<span>2</span></button>
+          <button type="button" data-t="cost" aria-pressed="false"><svg class="ic"><use href="#i-dollar"/></svg>Cost<span>1</span></button>
+          <button type="button" data-t="certs" aria-pressed="false"><svg class="ic"><use href="#i-cert"/></svg>Certificates<span>1</span></button>
+          <button type="button" data-t="cover" aria-pressed="false"><svg class="ic"><use href="#i-shield"/></svg>Coverage<span>1</span></button>
+          <button type="button" data-t="agency" aria-pressed="false"><svg class="ic"><use href="#i-scale"/></svg>Our agency<span>1</span></button>
+        </div>
+      </div>
+      <div class="fq-ask">
+        <div class="av" aria-hidden="true">SK</div>
+        <div><b>Don't see your question?</b><p>Ask Sameer directly. No call center.</p></div>
+        <a class="btn go" href="tel:+17133886681"><svg class="ic"><use href="#i-phone"/></svg>(713) 388-6681</a>
+      </div>
+    </div>
+
+    <div class="fq-list">
+      <details class="fq" data-t="rules" open><summary><i class="fi"><svg class="ic"><use href="#i-bond"/></svg></i><span>Is contractor insurance required in Texas?</span><b class="pm" aria-hidden="true"></b></summary>
+        <div class="fa"><p>Texas has no single statewide insurance rule for every contractor, but many licensed trades, cities, permit offices and general contractors require proof of general liability, and every business vehicle needs auto liability coverage.</p>
+          <small class="fl">Who usually asks you for proof</small>
+          <ul class="who"><li><svg class="ic"><use href="#tr-elec"/></svg>Licensed trades</li><li><svg class="ic"><use href="#i-bldg"/></svg>Cities</li><li><svg class="ic"><use href="#i-cert"/></svg>Permit offices</li><li><svg class="ic"><use href="#tr-gc"/></svg>General contractors</li><li class="must"><svg class="ic"><use href="#i-truck"/></svg>Every work vehicle: auto liability</li></ul>
+        </div></details>
+
+      <details class="fq" data-t="cost"><summary><i class="fi"><svg class="ic"><use href="#i-dollar"/></svg></i><span>How much does general liability cost for a Houston contractor?</span><b class="pm" aria-hidden="true"></b></summary>
+        <div class="fa"><p>Most contractors pay about $800 to $3,500 a year for $1M/$2M limits. Higher-risk trades such as roofing can run $3,000 to $15,000 or more.</p>
+          <div class="frange" aria-hidden="true"><div class="fr-row"><small>Most trades</small><div class="fr-t"><span class="fr-b" style="--a:5%;--b:21.9%"></span></div><b>$800–$3,500</b></div><div class="fr-row"><small>Roofing</small><div class="fr-t"><span class="fr-b x" style="--a:18.75%;--b:100%"></span></div><b>$3,000–$15,000+</b></div><div class="fr-row fr-s"><small></small><div><span style="--x:0%">$0</span><span style="--x:31.25%">$5k</span><span style="--x:62.5%">$10k</span><span style="--x:93.75%">$15k</span></div><b></b></div></div>
+          <a class="fmore" href="#cost-guide">See the full cost guide<svg class="ic"><use href="#i-arrow"/></svg></a>
+        </div></details>
+
+      <details class="fq" data-t="rules"><summary><i class="fi"><svg class="ic"><use href="#i-hat"/></svg></i><span>Do I need workers' comp in Texas?</span><b class="pm" aria-hidden="true"></b></summary>
+        <div class="fa"><p>Texas lets most private employers opt out of workers' comp, but many general contractors and all public projects require it. We can also explain non-subscriber options.</p>
+          <div class="vs" aria-hidden="true">
+            <div class="vs-a"><small>The law</small><b>Usually optional</b><span>Most private employers can opt out</span></div>
+            <div class="vs-b"><small>Your contracts</small><b>Often required</b><span>Many general contractors, and every public project</span></div>
+          </div>
+        </div></details>
+
+      <details class="fq" data-t="certs"><summary><i class="fi"><svg class="ic"><use href="#i-cert"/></svg></i><span>How fast can I get a certificate of insurance?</span><b class="pm" aria-hidden="true"></b></summary>
+        <div class="fa"><p>Standard certificates are usually issued the same day. Certificates naming an additional insured are usually ready within 24 hours.</p>
+          <div class="times" aria-hidden="true"><div><svg class="ic"><use href="#i-clock"/></svg><small>Standard certificate</small><b>Same day</b></div><div><svg class="ic"><use href="#i-clock"/></svg><small>Naming an additional insured</small><b>Within 24 hrs</b></div></div>
+          <a class="fmore" href="/request-a-certificate/">Request a certificate<svg class="ic"><use href="#i-arrow"/></svg></a>
+        </div></details>
+
+      <details class="fq" data-t="cover"><summary><i class="fi"><svg class="ic"><use href="#i-shield"/></svg></i><span>What doesn't general liability cover?</span><b class="pm" aria-hidden="true"></b></summary>
+        <div class="fa"><p>Injuries to your own employees (that's workers' comp), your own tools and equipment (tools and equipment coverage) and the cost of redoing faulty work.</p>
+          <ul class="gaps" aria-hidden="true">
+            <li><span class="gx">&times;</span><span>Injuries to your own crew</span><span class="gto"><svg class="ic"><use href="#i-hat"/></svg>Workers' comp</span></li>
+            <li><span class="gx">&times;</span><span>Your own tools and equipment</span><span class="gto"><svg class="ic"><use href="#i-wrench"/></svg>Tools &amp; equipment</span></li>
+            <li><span class="gx">&times;</span><span>Redoing faulty work</span><span class="gto none">You pay</span></li>
+          </ul>
+        </div></details>
+
+      <details class="fq" data-t="agency"><summary><i class="fi"><svg class="ic"><use href="#i-scale"/></svg></i><span>Do you work with only one insurance company?</span><b class="pm" aria-hidden="true"></b></summary>
+        <div class="fa"><p>No. We're an independent agency, so we compare several carriers and recommend the best fit for your trade and budget.</p>
+          <div class="fan" aria-hidden="true"><span class="fn you">You</span><span class="fa-ar"></span><span class="fn us">TWFG Khan<small>compares</small></span><span class="fa-ar"></span><span class="fc"><span>Carrier A</span><span class="best"><svg class="ic"><use href="#i-check"/></svg>Carrier B</span><span>Carrier C</span></span></div>
+        </div></details>
     </div>
   </div>
 </section>
-
 <section class="band notes" id="notes" data-page="notes" aria-labelledby="h-notes">
   <div class="wrap">
     <h2 id="h-notes">Design notes for reviewers</h2>
@@ -1235,6 +1383,19 @@ footer a:hover{color:#fff}
   };
   addEventListener('hashchange', show);
   show();
+
+  // FAQ topic chips: show only the questions on that topic, and open the first one
+  const fqBtns = document.querySelectorAll('.fq-topics button');
+  fqBtns.forEach(b => b.addEventListener('click', () => {
+    const t = b.dataset.t;
+    fqBtns.forEach(x => x.setAttribute('aria-pressed', x === b));
+    let first = true;
+    document.querySelectorAll('.fq').forEach(q => {
+      const hit = t === 'all' || q.dataset.t === t;
+      q.hidden = !hit;
+      if (t !== 'all') { q.open = hit && first; if (hit) first = false; }
+    });
+  }));
 
   // Trades map: hovering a pin lights up its card, and the other way round
   const pair = (el, on) => {
