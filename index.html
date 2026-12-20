@@ -507,6 +507,87 @@ html:not(.js-reveal) .svc2 .paid{opacity:1}html:not(.js-reveal) .svc2 .due{opaci
 .social a:hover{background:var(--teal)}
 .social svg{width:20px;height:20px;fill:currentColor}
 .contact .social{margin:-6px 0 22px}
+
+/* contact hero extras */
+.loc-go{margin:4px 0 28px}
+.loc-facts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:560px}
+.loc-facts li{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border-radius:18px;background:rgb(255 255 255/.08);border:1px solid rgb(255 255 255/.14);backdrop-filter:blur(6px)}
+.loc-facts b{font-family:var(--disp);font-size:32px;line-height:1;color:var(--mint)}
+.loc-facts span{font-size:14px;color:rgb(255 255 255/.8);line-height:1.3}
+.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:-6px 0 22px}
+.quick a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;border-radius:16px;background:rgb(255 255 255/.07);color:#fff;text-decoration:none;font-size:14px;font-weight:700;transition:background .15s}
+.quick a:hover{background:rgb(255 255 255/.14)}
+.quick i{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--acc)}
+.quick .ic{width:20px;height:20px}
+
+/* service-area map */
+.amap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start}
+.hmap{margin:0;border-radius:28px;overflow:hidden;border:1px solid var(--line);background:#152b33}
+.hmap svg{display:block;width:100%;height:auto}
+.hmap figcaption{padding:10px 18px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+.hmap .water{fill:#1c4655}.hmap .water.ch{fill:none;stroke:#1c4655;stroke-width:9;stroke-linecap:round}
+.hmap .wl{fill:#5b8b9b;font:italic 600 15px var(--disp);text-anchor:end}
+.hmap .ring{fill:none;stroke:rgb(255 255 255/.13);stroke-width:5}
+.hmap .ring.gp{stroke-dasharray:3 9;stroke-width:3}
+.hmap .ring.lp{stroke-width:4}
+.hmap .hwy{fill:none;stroke:rgb(255 255 255/.2);stroke-width:6;stroke-linecap:round}
+.hmap .hwy.minor{stroke-width:3.5;stroke:rgb(255 255 255/.12)}
+.hmap .shield rect{fill:#2a5a6a;stroke:#5b8b9b;stroke-width:1.5}
+.hmap .shield text{fill:#fff;font:800 13px var(--disp);text-anchor:middle}
+.hmap .rl{fill:rgb(255 255 255/.4);font:600 14px var(--disp);text-anchor:middle}
+.hmap .reach circle{fill:rgb(95 191 122/.14);stroke:rgb(95 191 122/.4);stroke-width:1.5;transform-box:fill-box;transform-origin:center}
+.hmap .reach .p1,.hmap .reach .p2{fill:none;opacity:0}
+.hmap .cpin{cursor:pointer;outline:none}
+.hmap .cpin circle{fill:#4f8fa3;stroke:#fff;stroke-width:3;transform-box:fill-box;transform-origin:center;transition:transform .2s,fill .2s}
+.hmap .cpin text{fill:#fff;font:700 22px var(--disp);paint-order:stroke;stroke:#152b33;stroke-width:5px;stroke-linejoin:round}
+.hmap .cpin:is(:hover,:focus-visible,.hl) circle{fill:#e0a14a;transform:scale(1.35)}
+.hmap .cpin:is(:hover,:focus-visible,.hl) text{fill:#f0b866}
+.hmap .office path{fill:#3a7d4c;stroke:#fff;stroke-width:3;transform-box:fill-box;transform-origin:50% 100%;transition:transform .2s}
+.hmap .office .dot{fill:#fff;stroke:none}
+.hmap .office text{font-size:24px}
+.hmap .office .sub{fill:var(--mint);font-size:16px;font-weight:600}
+.hmap .office:is(:hover,:focus-visible,.hl) path{transform:translateY(-14px) scale(1.12)}
+.hmap .office:is(:hover,:focus-visible,.hl) text{fill:#fff}
+.hmap .office:is(:hover,:focus-visible,.hl) .sub{fill:var(--mint)}
+.alist{display:flex;flex-direction:column;gap:12px}
+.office-card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 16px;align-items:center;padding:20px;border-radius:24px;background:var(--night)}
+.office-card b{display:block;font-size:17px;color:#fff}.office-card span{font-size:15px;color:rgb(255 255 255/.75)}
+.office-card .btn{grid-column:1/-1;justify-self:start}
+.oc-ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--acc);color:#fff}
+.oc-ic .ic{width:26px;height:26px}
+.clist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.clist a{display:grid;grid-template-columns:36px minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:12px;align-items:center;padding:10px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;transition:border-color .15s}
+.clist i{grid-row:span 2;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:var(--teal-l);color:var(--mint)}
+.clist i.home{background:var(--acc);color:#fff}
+.clist i .ic{width:18px;height:18px}
+.clist b{font-size:16px;line-height:1.2}.clist small{grid-column:2;font-size:13px;color:var(--muted)}
+.clist .arr{grid-row:1/3;grid-column:3;width:18px;height:18px;color:var(--muted);transition:transform .15s,color .15s}
+.clist a:is(:hover,:focus-visible,.hl){border-color:#e0a14a}
+.clist a:is(:hover,:focus-visible,.hl) .arr{transform:translateX(3px);color:#e0a14a}
+.statewide{display:flex;gap:12px;align-items:flex-start;margin:4px 0 0;padding:16px;border-radius:18px;background:rgb(255 255 255/.04);border:1px dashed var(--line);font-size:15px;color:var(--muted)}
+.statewide .ic{flex:none;color:var(--mint);margin-top:2px}.statewide b{color:var(--ink)}
+/* motion: pins drop in, then the office radiates */
+.js-reveal .hmap .cpin{opacity:0;transform:translateY(-16px);transition:opacity .35s ease,transform .45s cubic-bezier(.3,1.4,.5,1)}
+.js-reveal .hmap .cpin:nth-of-type(2){transition-delay:.1s}.js-reveal .hmap .cpin:nth-of-type(3){transition-delay:.2s}
+.js-reveal .hmap .cpin:nth-of-type(4){transition-delay:.3s}.js-reveal .hmap .office{transition-delay:.45s}
+.js-reveal .hmap.in .cpin{opacity:1;transform:none}
+.js-reveal .hmap .reach{opacity:0;transition:opacity .5s ease .8s}
+.js-reveal .hmap.in .reach{opacity:1}
+.hmap.in .reach .p1{animation:ping 3s ease-out 1.2s infinite}
+.hmap.in .reach .p2{animation:ping 3s ease-out 2.7s infinite}
+@keyframes ping{0%{transform:scale(.4);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+@media(max-width:1000px){.amap{grid-template-columns:minmax(0,1fr)}.clist{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}}
+@media(max-width:600px){
+  .loc-go{margin-bottom:18px}
+  .loc-facts{gap:8px}
+  .loc-facts li{padding:10px 10px 12px;border-radius:14px}
+  .loc-facts b{font-size:24px}
+  .loc-facts span{font-size:12px}
+  .hmap .cpin text{font-size:30px;stroke-width:7px}.hmap .office text{font-size:32px}.hmap .office .sub{font-size:22px}
+  .hmap .rl,.hmap .wl{display:none}
+  .clist{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){.hmap.in .reach .p1,.hmap.in .reach .p2{animation:none}.hmap .cpin circle,.hmap .office path{transition:none}}
 .tbd{opacity:.65;font-style:italic;border-bottom:1.5px dashed rgb(255 255 255/.4)}
 
 /* faq */
@@ -1077,17 +1158,20 @@ footer a:hover{color:#fff}
     <div>
       <h2 id="h-loc">Local to Houston. Licensed across Texas.</h2>
       <p class="lead">Based in Missouri City. We insure contractors statewide and meet local clients in person.</p>
-      <div class="cities">
-        <a class="glass" href="/contractors-insurance-houston-tx/">Houston</a>
-        <a class="glass" href="/contractors-insurance-missouri-city-tx/">Missouri City<small>77459</small></a>
-        <a class="glass" href="/contractors-insurance-sugar-land-tx/">Sugar Land<small>77478</small></a>
-        <a class="glass" href="/contractors-insurance-pearland-tx/">Pearland<small>77584</small></a>
-        <a class="glass" href="/contractors-insurance-baytown-tx/">Baytown<small>77521</small></a>
-      </div>
-    </div>
+      <div class="loc-go"><a class="btn glass" href="#areas"><svg class="ic"><use href="#i-pin"/></svg>See where we work</a></div>
+      <ul class="loc-facts">
+        <li><b>1</b><span>local office in Missouri City</span></li>
+        <li><b>5</b><span>Houston-area cities with their own pages</span></li>
+        <li><b>TX</b><span>licensed statewide</span></li>
+      </ul>    </div>
     <div class="contact" id="contact">
       <h3>Talk to a real person today</h3>
       <a class="bigphone" href="tel:+17133886681">(713) 388-6681</a>
+      <div class="quick">
+        <a href="tel:+17133886681"><i><svg class="ic"><use href="#i-phone"/></svg></i>Call</a>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=4501+Cartwright+Rd+Suite+203+Missouri+City+TX+77459" target="_blank" rel="noopener"><i><svg class="ic"><use href="#i-pin"/></svg></i>Directions</a>
+        <a href="#quote"><i><svg class="ic"><use href="#i-cert"/></svg></i>Quote</a>
+      </div>
       <ul class="info">
         <li><svg class="ic"><use href="#i-pin"/></svg><div>4501 Cartwright Rd, Suite 203<br>Missouri City, TX 77459<br><a href="https://www.google.com/maps/search/?api=1&amp;query=4501+Cartwright+Rd+Suite+203+Missouri+City+TX+77459" target="_blank" rel="noopener">Get directions</a></div></li>
         <li><svg class="ic"><use href="#i-clock"/></svg><span class="tbd">Office hours to be added</span></li>
@@ -1107,6 +1191,61 @@ footer a:hover{color:#fff}
   </div>
 </section>
 
+<section class="band areas" id="areas" data-page="service-areas" aria-labelledby="h-areas">
+  <div class="wrap">
+    <div class="head"><div><h2 id="h-areas">Where we work</h2><p class="lead">Our office is in Missouri City, southwest of downtown. Pick a city to see coverage for contractors there.</p></div></div>
+    <div class="amap">
+      <figure class="hmap rv">
+        <svg viewBox="0 0 800 480" role="img" aria-labelledby="hmap-t">
+          <title id="hmap-t">Simple map of the Houston area showing the TWFG Khan office in Missouri City and the cities we serve</title>
+          <rect width="800" height="480" fill="#152b33"/>
+          <path class="water" d="M800 260C760 270 735 300 712 330 690 360 700 400 672 430 650 455 640 480 640 480H800Z"/>
+          <path class="water ch" d="M470 205C540 215 600 222 650 240 690 255 715 275 735 300"/>
+          <text class="wl" x="742" y="420">Galveston Bay</text>
+          <circle class="ring gp" cx="430" cy="190" r="235"/>
+          <ellipse class="ring bw" cx="430" cy="190" rx="125" ry="110"/>
+          <circle class="ring lp" cx="430" cy="190" r="46"/>
+          <path class="hwy" d="M0 190H800"/>
+          <path class="hwy" d="M330 0L430 190 520 330 610 480"/>
+          <path class="hwy" d="M90 386L430 190 660 57"/>
+          <path class="hwy minor" d="M430 190L350 480"/>
+          <g class="shield"><rect x="40" y="176" width="44" height="28" rx="7"/><text x="62" y="195">I-10</text></g>
+          <g class="shield"><rect x="530" y="334" width="44" height="28" rx="7"/><text x="552" y="353">I-45</text></g>
+          <g class="shield"><rect x="128" y="352" width="44" height="28" rx="7"/><text x="150" y="371">I-69</text></g>
+          <text class="rl" x="552" y="102">Beltway 8</text>
+          <text class="rl" x="430" y="30">Grand Pkwy</text>
+          <g class="reach" aria-hidden="true"><circle cx="335" cy="300" r="70"/><circle class="p1" cx="335" cy="300" r="70"/><circle class="p2" cx="335" cy="300" r="70"/></g>
+          <a class="cpin" href="/contractors-insurance-houston-tx/" data-c="hou" aria-label="Houston"><circle cx="430" cy="190" r="11"/><text x="446" y="176">Houston</text></a>
+          <a class="cpin" href="/contractors-insurance-sugar-land-tx/" data-c="sl" aria-label="Sugar Land"><circle cx="262" cy="282" r="11"/><text x="244" y="268" text-anchor="end">Sugar Land</text></a>
+          <a class="cpin" href="/contractors-insurance-pearland-tx/" data-c="pl" aria-label="Pearland"><circle cx="462" cy="322" r="11"/><text x="480" y="330">Pearland</text></a>
+          <a class="cpin" href="/contractors-insurance-baytown-tx/" data-c="bt" aria-label="Baytown"><circle cx="652" cy="196" r="11"/><text x="652" y="172" text-anchor="middle">Baytown</text></a>
+          <a class="cpin office" href="/contractors-insurance-missouri-city-tx/" data-c="mc" aria-label="Missouri City, our office">
+            <path d="M335 306c0 0-22-21-22-37a22 22 0 0 1 44 0c0 16-22 37-22 37z" transform="translate(0 -14)"/>
+            <circle class="dot" cx="335" cy="255" r="8"/>
+            <text x="335" y="336" text-anchor="middle">Missouri City</text>
+            <text class="sub" x="335" y="360" text-anchor="middle">Our office</text>
+          </a>
+        </svg>
+        <figcaption>Simplified map, not to scale.</figcaption>
+      </figure>
+      <div class="alist">
+        <div class="office-card rv" style="--i:1">
+          <span class="oc-ic" aria-hidden="true"><svg class="ic"><use href="#i-bldg"/></svg></span>
+          <div><b>TWFG Khan Insurance</b><span>4501 Cartwright Rd, Suite 203<br>Missouri City, TX 77459</span></div>
+          <a class="btn go" href="https://www.google.com/maps/search/?api=1&amp;query=4501+Cartwright+Rd+Suite+203+Missouri+City+TX+77459" target="_blank" rel="noopener"><svg class="ic"><use href="#i-pin"/></svg>Get directions</a>
+        </div>
+        <ul class="clist rv" style="--i:2">
+          <li><a href="/contractors-insurance-missouri-city-tx/" data-c="mc"><i class="home"><svg class="ic"><use href="#i-pin"/></svg></i><b>Missouri City</b><small>77459 · our office</small><svg class="ic arr"><use href="#i-arrow"/></svg></a></li>
+          <li><a href="/contractors-insurance-houston-tx/" data-c="hou"><i><svg class="ic"><use href="#i-pin"/></svg></i><b>Houston</b><small>Citywide</small><svg class="ic arr"><use href="#i-arrow"/></svg></a></li>
+          <li><a href="/contractors-insurance-sugar-land-tx/" data-c="sl"><i><svg class="ic"><use href="#i-pin"/></svg></i><b>Sugar Land</b><small>77478</small><svg class="ic arr"><use href="#i-arrow"/></svg></a></li>
+          <li><a href="/contractors-insurance-pearland-tx/" data-c="pl"><i><svg class="ic"><use href="#i-pin"/></svg></i><b>Pearland</b><small>77584</small><svg class="ic arr"><use href="#i-arrow"/></svg></a></li>
+          <li><a href="/contractors-insurance-baytown-tx/" data-c="bt"><i><svg class="ic"><use href="#i-pin"/></svg></i><b>Baytown</b><small>77521</small><svg class="ic arr"><use href="#i-arrow"/></svg></a></li>
+        </ul>
+        <p class="statewide rv" style="--i:3"><svg class="ic"><use href="#i-phone"/></svg><span><b>Outside the Houston area?</b> We insure contractors anywhere in Texas. Call to get started.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
 <section class="band faqs" id="faq" data-page="faq" aria-labelledby="h-faq">
   <div class="wrap faq2">
     <div class="fq-side">
@@ -1383,6 +1522,13 @@ footer a:hover{color:#fff}
   };
   addEventListener('hashchange', show);
   show();
+
+  // Service-area map: hovering a city pin lights up its row in the list, and the other way round
+  document.querySelectorAll('.areas [data-c]').forEach(el => {
+    const mates = () => document.querySelectorAll(`.areas [data-c="${el.dataset.c}"]`);
+    ['pointerenter', 'focus'].forEach(e => el.addEventListener(e, () => mates().forEach(m => m.classList.add('hl'))));
+    ['pointerleave', 'blur'].forEach(e => el.addEventListener(e, () => mates().forEach(m => m.classList.remove('hl'))));
+  });
 
   // FAQ topic chips: show only the questions on that topic, and open the first one
   const fqBtns = document.querySelectorAll('.fq-topics button');
