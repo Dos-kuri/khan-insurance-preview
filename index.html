@@ -187,17 +187,67 @@ nav.main a:hover{background:rgb(255 255 255/.14)}
 
 /* home: page overview tiles */
 .band.explore{padding-top:clamp(48px,6vw,80px)}.explore .head{margin-bottom:28px}
-.tiles{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.tiles a{display:flex;align-items:center;gap:16px;height:100%;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);text-decoration:none;transition:border-color .15s,box-shadow .15s}
-.tiles a:hover{border-color:var(--teal);box-shadow:0 10px 26px rgb(14 34 42/.1)}
-.tiles i{width:48px;height:48px;flex:none;border-radius:14px;display:grid;place-items:center;background:var(--teal-l);color:var(--blue)}
-.tiles i .ic{width:24px;height:24px}
-.tiles span{flex:1;min-width:0}
-.tiles b{display:block;font-family:var(--disp);font-size:19px;font-weight:700;margin-bottom:2px}
-.tiles small{display:block;font-size:15px;line-height:1.4;color:var(--muted)}
-.tiles .arr{width:20px;height:20px;flex:none;color:var(--blue);transition:transform .15s}
-.tiles a:hover .arr{transform:translateX(3px)}
-
+/* home: "how we can help" cards, each with a small preview of the page it opens */
+.xp{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.xp a{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr;align-items:start;gap:6px 12px;height:100%;padding:12px 12px 20px;border:1px solid var(--line);border-radius:24px;background:var(--card);color:var(--ink);text-decoration:none;transition:border-color .15s,transform .15s}
+.xp a:hover{border-color:#e0a14a;transform:translateY(-3px)}
+.xp .xt{padding-left:8px}
+.xp b{display:block;font-family:var(--disp);font-size:21px;font-weight:700;margin-bottom:2px}
+.xp small{display:block;font-size:15px;line-height:1.4;color:var(--muted)}
+.xp .arr{width:20px;height:20px;margin:5px 8px 0 0;color:var(--muted);transition:transform .15s,color .15s}
+.xp a:hover .arr{transform:translateX(3px);color:#e0a14a}
+.pv{grid-column:1/-1;height:150px;margin-bottom:12px;border-radius:16px;overflow:hidden;background:linear-gradient(160deg,#1d3a45,#152a32);padding:16px 22px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.pv svg{width:100%;height:100%}
+/* coverage: package stack */
+.pv-cov .two{display:grid;grid-template-columns:1.6fr 1fr;gap:6px}
+.pv-cov i{display:block;height:16px;border-radius:6px;background:var(--c)}
+.pv-cov .dome{height:16px;border-radius:14px 14px 5px 5px;border:1.5px dashed #6fa9bb;background:rgb(79 143 163/.3)}
+/* trades: house with pins */
+.pv-tr{padding:10px 16px}
+.pv-tr .gnd{stroke:#3a5a66;stroke-width:3}
+.pv-tr .roof{fill:#4a7f91}.pv-tr .body{fill:#2f5866}.pv-tr .win{fill:#a8d8b6;opacity:.6}.pv-tr .door{fill:#1e3a45}
+.pv-tr .pn circle{fill:#e0a14a;stroke:#152a32;stroke-width:2.5}
+.pv-tr .pn text{fill:#1f1a12;font:800 11px var(--disp);text-anchor:middle}
+/* how it works: 1-2-check track */
+.pv-how{flex-direction:row;align-items:center;justify-content:space-between;position:relative;padding-inline:34px}
+.pv-how .rail{position:absolute;left:58px;right:58px;top:50%;height:4px;margin-top:-2px;border-radius:2px;background:rgb(255 255 255/.12)}
+.pv-how .rail i{position:absolute;inset:0;border-radius:2px;background:#5fbf7a;transform-origin:left}
+.pv-how>span{position:relative;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#2f5866;color:#fff;font:800 20px var(--disp);box-shadow:0 0 0 5px #1a3540}
+.pv-how .ok{background:#2f8f4c}.pv-how .ok .ic{width:24px;height:24px;stroke-width:3}
+/* cost: range bars */
+.pv-cost>div{display:grid;grid-template-columns:44px 1fr;align-items:center;gap:10px}
+.pv-cost small{font-size:12px;font-weight:700;color:rgb(255 255 255/.6)}
+.pv-cost i{position:relative;display:block;height:14px;border-radius:7px;background:rgb(255 255 255/.08)}
+.pv-cost i::after{content:"";position:absolute;top:0;bottom:0;left:var(--a);width:calc(var(--b) - var(--a));border-radius:7px;background:linear-gradient(90deg,#4f8fa3,#3a7d4c);transform-origin:left}
+.pv-cost>div:last-child i::after{background:linear-gradient(90deg,#c98a3a,#e0a14a)}
+/* client services: certificate */
+.pv-cl{align-items:center}
+.pv-cl .doc{position:relative;width:150px;padding:12px 14px;border-radius:8px;background:#f4f1ea;display:flex;flex-direction:column;gap:7px;box-shadow:0 8px 20px rgb(0 0 0/.35)}
+.pv-cl .doc b{height:8px;width:60%;border-radius:2px;background:#3e6c7d;margin:0}
+.pv-cl .doc i{display:block;height:6px;width:var(--w);border-radius:3px;background:#cfc9bd}
+.pv-cl em{position:absolute;right:-12px;bottom:-12px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#2f8f4c;color:#fff;box-shadow:0 0 0 4px #1a3540}
+.pv-cl em .ic{width:20px;height:20px;stroke-width:3}
+/* contact: map pin */
+.pv-ct{padding:0}
+.pv-ct .rd{fill:none;stroke:rgb(255 255 255/.14);stroke-width:5;stroke-linecap:round}
+.pv-ct .ring{fill:rgb(95 191 122/.12);stroke:rgb(95 191 122/.45);stroke-width:1.5;transform-box:fill-box;transform-origin:center}
+.pv-ct .r2{fill:none;opacity:0}
+.pv-ct .pin{fill:#3a7d4c;stroke:#fff;stroke-width:2.5}.pv-ct .dot{fill:#fff}
+/* motion: each preview plays once when its card scrolls in */
+.js-reveal .xp .pv-cov i{opacity:0;transform:translateY(8px);transition:opacity .3s ease calc(.25s + var(--k,0) * .08s),transform .4s cubic-bezier(.2,.8,.2,1) calc(.25s + var(--k,0) * .08s)}
+.js-reveal .xp .pv-cov .dome{transform:translateY(-12px);transition-delay:.85s}
+.js-reveal .xp .pv-tr .pn{opacity:0;transform:translateY(-10px);transition:opacity .3s ease calc(.4s + var(--k) * .2s),transform .45s cubic-bezier(.3,1.5,.5,1) calc(.4s + var(--k) * .2s)}
+.js-reveal .xp .pv-how .rail i{transform:scaleX(0);transition:transform 1s cubic-bezier(.4,0,.2,1) .35s}
+.js-reveal .xp .pv-how>span{transform:scale(.6);opacity:.4;transition:transform .35s cubic-bezier(.3,1.5,.5,1) calc(.3s + var(--k) * .45s),opacity .3s ease calc(.3s + var(--k) * .45s)}
+.js-reveal .xp .pv-cost i::after{transform:scaleX(0);transition:transform .8s cubic-bezier(.2,.8,.2,1) calc(.3s + var(--k) * .15s)}
+.js-reveal .xp .pv-cl em{opacity:0;transform:scale(1.8);transition:opacity .2s ease .7s,transform .35s cubic-bezier(.3,1.5,.5,1) .7s}
+.js-reveal .xp .pv-ct .pin,.js-reveal .xp .pv-ct .dot{opacity:0;transform:translateY(-14px);transition:opacity .3s ease .4s,transform .45s cubic-bezier(.3,1.5,.5,1) .4s}
+.js-reveal .xp li.in :is(.pv-cov i,.pv-tr .pn,.pv-how>span,.pv-cl em,.pv-ct .pin,.pv-ct .dot){opacity:1;transform:none}
+.js-reveal .xp li.in .pv-how .rail i,.js-reveal .xp li.in .pv-cost i::after{transform:none}
+.xp li.in .pv-ct .r2{animation:ping 3s ease-out 1s infinite}
+@media(max-width:1000px){.xp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.xp{grid-template-columns:minmax(0,1fr)}.pv{height:120px}}
+@media(prefers-reduced-motion:reduce){.xp a,.xp .arr{transition:none}.xp a:hover{transform:none}.xp li.in .pv-ct .r2{animation:none}}
 
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:40px}
 .head p{margin:0}
@@ -753,11 +803,11 @@ footer a:hover{color:#fff}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#000;color:#fff;padding:12px 18px;border-radius:14px;font-size:15px;z-index:40;max-width:calc(100% - 32px);display:none}
 
 @media(max-width:1240px){nav.main{display:none}.menu{display:block}.top .wrap{gap:4px}}
-@media(max-width:980px){.hero-in,.local .wrap,.split,.faq{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 24px}footer .wrap>div:first-child{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 28px;align-items:start}footer .wrap>div:first-child>*{grid-column:2}footer .wrap>div:first-child>.brand{grid-column:1;grid-row:1/span 2}footer .wrap>div:first-child>p{margin-top:0!important}.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:20px}.stats .wrap>div:nth-child(3){border:0}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:minmax(0,1fr)}.steps li::after{display:none}.hero{padding-top:130px}.local .wrap{padding-block:24px}}
+@media(max-width:980px){.hero-in,.local .wrap,.split,.faq{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 24px}footer .wrap>div:first-child{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 28px;align-items:start}footer .wrap>div:first-child>*{grid-column:2}footer .wrap>div:first-child>.brand{grid-column:1;grid-row:1/span 2}footer .wrap>div:first-child>p{margin-top:0!important}.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:20px}.stats .wrap>div:nth-child(3){border:0}.steps{grid-template-columns:minmax(0,1fr)}.steps li::after{display:none}.hero{padding-top:130px}.local .wrap{padding-block:24px}}
 @media(max-width:760px){.actions{display:none}.dock{display:grid}body{padding-bottom:76px}.toast{bottom:92px}.vctl{bottom:88px}}
-@media(max-width:600px){footer .wrap{gap:24px 14px}footer .wrap>div:first-child{display:block}footer .wrap>div:first-child>p{margin-top:14px!important}footer ul a{font-size:14px;line-height:1.35}.tiles{grid-template-columns:minmax(0,1fr)}.tiles a{padding:18px}.pager b{font-size:16px}.pager small{font-size:12px}.pager a{gap:10px}}
+@media(max-width:600px){footer .wrap{gap:24px 14px}footer .wrap>div:first-child{display:block}footer .wrap>div:first-child>p{margin-top:14px!important}footer ul a{font-size:14px;line-height:1.35}.pager b{font-size:16px}.pager small{font-size:12px}.pager a{gap:10px}}
 @media(max-width:600px){.fields,.svc{grid-template-columns:minmax(0,1fr)}.brand small{display:none}table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 16px;padding-inline-start:calc(8em + 16px);text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--muted);font:600 14px/1.6 system-ui,sans-serif}.mock{font-size:13px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cov,.btn,.tiles a,.tiles .arr{transition:none}.cov:hover,.btn:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.btn:hover{transform:none}}
 </style>
 <script>addEventListener('DOMContentLoaded',()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}})</script>
 </head>
@@ -922,15 +972,32 @@ footer a:hover{color:#fff}
 <section class="band explore" data-page="home" aria-labelledby="h-ex">
   <div class="wrap">
     <div class="head rv"><div><h2 id="h-ex">How we can help</h2><p class="lead">Pick the page that answers your question.</p></div></div>
-    <ul class="tiles">
-      <li class="rv" style="--i:0"><a href="#coverage"><i><svg class="ic"><use href="#i-shield"/></svg></i><span><b>Coverage</b><small>Liability, workers' comp, auto, builders risk, bonds</small></span><svg class="ic arr"><use href="#i-arrow"/></svg></a></li>
-      <li class="rv" style="--i:1"><a href="#trades"><i><svg class="ic"><use href="#i-hat"/></svg></i><span><b>Trades we insure</b><small>From general contractors to roofers and electricians</small></span><svg class="ic arr"><use href="#i-arrow"/></svg></a></li>
-      <li class="rv" style="--i:2"><a href="#how-it-works"><i><svg class="ic"><use href="#i-chat"/></svg></i><span><b>How it works</b><small>Three steps from first call to certificate</small></span><svg class="ic arr"><use href="#i-arrow"/></svg></a></li>
-      <li class="rv" style="--i:0"><a href="#cost-guide"><i><svg class="ic"><use href="#i-scale"/></svg></i><span><b>Cost guide</b><small>Typical yearly prices for Texas contractors</small></span><svg class="ic arr"><use href="#i-arrow"/></svg></a></li>
-      <li class="rv" style="--i:1"><a href="#clients"><i><svg class="ic"><use href="#i-cert"/></svg></i><span><b>Client services</b><small>Certificates, payments, claims and policy changes</small></span><svg class="ic arr"><use href="#i-arrow"/></svg></a></li>
-      <li class="rv" style="--i:2"><a href="#service-areas"><i><svg class="ic"><use href="#i-pin"/></svg></i><span><b>Contact us</b><small>Office, phone, hours and the areas we serve</small></span><svg class="ic arr"><use href="#i-arrow"/></svg></a></li>
-    </ul>
-  </div>
+    <ul class="xp">
+      <li class="rv" style="--i:0"><a href="#coverage">
+        <div class="pv pv-cov" aria-hidden="true"><i class="dome"></i><div class="two"><i style="--c:#4f8fa3;--k:1"></i><i style="--c:#4f8fa3;--k:2"></i></div><i style="--c:#3a7d4c;--k:3"></i><div class="two"><i style="--c:#c98a3a;--k:4"></i><i style="--c:#c98a3a;--k:5"></i></div><i style="--c:#b5705a;--k:6"></i></div>
+        <span class="xt"><b>Coverage</b><small>Eight policies, grouped by what each one protects</small></span><svg class="ic arr"><use href="#i-arrow"/></svg>
+      </a></li>
+      <li class="rv" style="--i:1"><a href="#trades">
+        <div class="pv pv-tr" aria-hidden="true"><svg viewBox="0 0 200 110"><path class="gnd" d="M0 100h200"/><path class="roof" d="M50 52 100 18l50 34z"/><rect class="body" x="58" y="52" width="84" height="48"/><rect class="win" x="70" y="62" width="18" height="14"/><rect class="door" x="108" y="68" width="16" height="32"/><g class="pn" style="--k:0"><circle cx="100" cy="22" r="10"/><text x="100" y="26">2</text></g><g class="pn" style="--k:1"><circle cx="79" cy="69" r="10"/><text x="79" y="73">6</text></g><g class="pn" style="--k:2"><circle cx="160" cy="88" r="10"/><text x="160" y="92">8</text></g></svg></div>
+        <span class="xt"><b>Trades we insure</b><small>Find your trade on the job site, from slab to shingles</small></span><svg class="ic arr"><use href="#i-arrow"/></svg>
+      </a></li>
+      <li class="rv" style="--i:2"><a href="#how-it-works">
+        <div class="pv pv-how" aria-hidden="true"><div class="rail"><i></i></div><span style="--k:0">1</span><span style="--k:1">2</span><span class="ok" style="--k:2"><svg class="ic"><use href="#i-check"/></svg></span></div>
+        <span class="xt"><b>How it works</b><small>Three steps from first call to certificate</small></span><svg class="ic arr"><use href="#i-arrow"/></svg>
+      </a></li>
+      <li class="rv" style="--i:0"><a href="#cost-guide">
+        <div class="pv pv-cost" aria-hidden="true"><div><small>GL</small><i style="--a:20%;--b:62%;--k:0"></i></div><div><small>Auto</small><i style="--a:38%;--b:75%;--k:1"></i></div><div><small>Comp</small><i style="--a:10%;--b:96%;--k:2"></i></div></div>
+        <span class="xt"><b>Cost guide</b><small>Typical yearly prices for Texas contractors, as a chart</small></span><svg class="ic arr"><use href="#i-arrow"/></svg>
+      </a></li>
+      <li class="rv" style="--i:1"><a href="#clients">
+        <div class="pv pv-cl" aria-hidden="true"><div class="doc"><b></b><i style="--w:70%"></i><i style="--w:85%"></i><i style="--w:55%"></i><em><svg class="ic"><use href="#i-check"/></svg></em></div></div>
+        <span class="xt"><b>Client services</b><small>Certificates, payments, claims and address changes</small></span><svg class="ic arr"><use href="#i-arrow"/></svg>
+      </a></li>
+      <li class="rv" style="--i:2"><a href="#service-areas">
+        <div class="pv pv-ct" aria-hidden="true"><svg viewBox="0 0 200 110"><path class="rd" d="M0 58h200M60 0l60 110M20 110 170 0"/><circle class="ring" cx="92" cy="66" r="24"/><circle class="ring r2" cx="92" cy="66" r="24"/><path class="pin" d="M92 74s-13-12-13-22a13 13 0 0 1 26 0c0 10-13 22-13 22z"/><circle class="dot" cx="92" cy="52" r="4.5"/></svg></div>
+        <span class="xt"><b>Contact us</b><small>Office, phone, map and the areas we serve</small></span><svg class="ic arr"><use href="#i-arrow"/></svg>
+      </a></li>
+    </ul>  </div>
 </section>
 
 <section class="band" id="coverage" data-page="coverage" aria-labelledby="h-cov">
