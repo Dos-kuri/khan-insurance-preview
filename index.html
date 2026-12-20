@@ -235,12 +235,41 @@ nav.main a:hover{background:rgb(255 255 255/.14)}
 
 /* costs */
 .costs{background:var(--alt)}
-.scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:16px;background:var(--card);border-radius:22px;overflow:hidden}
-th,td{text-align:left;padding:18px 20px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:14px;color:var(--muted);font-weight:600}
-td:nth-child(2){font-weight:800;white-space:nowrap;font-family:var(--disp);font-size:22px;line-height:1.1}
-tr:last-child td{border-bottom:0}
+/* cost diagram: range bars, one scale per pricing method */
+.cg{display:grid;gap:20px}
+.cg-panel{margin:0;padding:clamp(20px,3vw,32px);border-radius:26px;background:var(--card);border:1px solid var(--line)}
+.cg-panel figcaption{display:flex;gap:14px;align-items:center;margin-bottom:22px}
+.cg-panel figcaption p{margin:0;color:var(--muted);font-size:15px}
+.cg-panel h3{margin:0 0 2px;font-family:var(--disp);font-size:24px}
+.cg-tag{width:48px;height:48px;border-radius:15px;background:var(--night);color:var(--mint);display:grid;place-items:center;font:800 24px var(--disp);flex:none}
+.cg-axis,.cg-rows li{display:grid;grid-template-columns:minmax(170px,240px) minmax(0,1fr) 150px;column-gap:24px;align-items:center}
+.cg-axis{font-size:13px;color:var(--muted);margin-bottom:6px}
+.cg-sc{position:relative;height:20px}
+.cg-sc span{position:absolute;left:var(--x);transform:translateX(-50%);white-space:nowrap}
+.cg-sc span:first-child{transform:none}.cg-sc span:last-child{transform:translateX(-100%)}
+.cg-rows{list-style:none;margin:0;padding:0}
+.cg-rows li{padding:16px 0;border-top:1px solid var(--line);row-gap:6px}
+.cg-l b{display:block;font-size:17px;line-height:1.25}
+.cg-l small{color:var(--muted);font-size:14px}
+.cg-t{position:relative;height:18px;border-radius:9px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px var(--step)),rgb(255 255 255/.05);box-shadow:inset -1px 0 var(--line)}
+.cg-bar{position:absolute;top:0;bottom:0;left:var(--a);width:max(10px,calc(var(--b) - var(--a)));border-radius:9px;background:linear-gradient(90deg,#4f8fa3,var(--acc) 85%);box-shadow:0 0 0 2px var(--card);transform-origin:left}
+.cg-ext{position:absolute;top:50%;left:var(--b);right:0;height:0;border-top:2px dashed #e0a14a;transform-origin:left}
+.cg-ext::after{content:"";position:absolute;right:-2px;top:-7px;border:6px solid transparent;border-left:9px solid #e0a14a;border-right:0}
+.cg-v{font-family:var(--disp);font-size:22px;line-height:1.1;white-space:nowrap;text-align:right}
+.cg-w{grid-column:2/4;margin:0;font-size:14px;color:var(--muted)}
+.cg-eg{color:var(--ink);font-weight:600}
+.cg-hi{color:#f0b866;font-weight:600}
+.cg-hi i{display:inline-block;width:22px;margin-right:8px;vertical-align:middle;border-top:2px dashed #e0a14a}
+.js-reveal .cg-panel .cg-bar{transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.8,.2,1) calc(.25s + var(--n) * 120ms)}
+.js-reveal .cg-panel .cg-ext{transform:scaleX(0);transition:transform .6s ease 1.1s}
+.js-reveal .cg-panel.in .cg-bar,.js-reveal .cg-panel.in .cg-ext{transform:none}
+@media(max-width:700px){
+  .cg-axis,.cg-rows li{grid-template-columns:minmax(0,1fr) auto;column-gap:12px}
+  .cg-l{grid-column:1}.cg-v{grid-column:2;font-size:19px}
+  .cg-t{grid-column:1/3;grid-row:2}
+  .cg-w{grid-column:1/3}
+  .cg-axis i{display:none}.cg-sc{grid-column:1/3}
+}
 .note{font-size:14px;color:var(--muted);margin-top:14px}
 
 /* clients + agent */
@@ -512,22 +541,31 @@ footer a:hover{color:#fff}
 
 <section class="band costs" id="cost-guide" data-page="cost-guide" aria-labelledby="h-cost">
   <div class="wrap">
-    <div class="head"><div><h2 id="h-cost">What contractor insurance costs in Texas</h2><p class="lead">Typical yearly ranges. Your price depends on your trade, payroll, revenue and claims history.</p></div><a class="btn go" href="#quote">Get your exact price</a></div>
-    <div class="scroll">
-      <table class="stack">
-        <thead><tr><th>Coverage</th><th>Typical cost</th><th>What moves the price</th></tr></thead>
-        <tbody>
-          <tr><td>General liability ($1M / $2M)</td><td>$800–$3,500 a year</td><td>Trade and revenue. Roofers often pay $3,000–$15,000+.</td></tr>
-          <tr><td>Workers' compensation</td><td>$3–$30 per $100 payroll</td><td>Trade class code, payroll and safety record</td></tr>
-          <tr><td>Commercial auto</td><td>$1,500–$3,000 per vehicle</td><td>Vehicle type, drivers and driving radius</td></tr>
-          <tr><td>Builders risk</td><td>1%–4% of project budget</td><td>Construction type; ground-up frame costs more</td></tr>
-          <tr><td>Performance &amp; payment bonds</td><td>1%–3% of contract value</td><td>Your credit and business financials</td></tr>
-          <tr><td>Commercial umbrella</td><td>$400–$1,500 per $1M</td><td>Underlying liability and auto limits</td></tr>
-          <tr><td>Blanket additional insured</td><td>$100–$300 a year</td><td>Carrier and contract wording</td></tr>
-        </tbody>
-      </table>
+    <div class="head"><div><h2 id="h-cost">What contractor insurance costs in Texas</h2><p class="lead">Some policies have a set yearly price. Others are a percentage of your payroll or job, so they're shown on their own scale. Each bar runs from a typical low price to a typical high one.</p></div><a class="btn go" href="#quote">Get your exact price</a></div>
+
+    <div class="cg">
+      <figure class="cg-panel rv" style="--i:0">
+        <figcaption><span class="cg-tag" aria-hidden="true">$</span><div><h3>Set yearly price</h3><p>Dollars per year</p></div></figcaption>
+        <div class="cg-axis" aria-hidden="true" style="--step:25%"><i></i><div class="cg-sc"><span style="--x:0%">$0</span><span style="--x:25%">$1k</span><span style="--x:50%">$2k</span><span style="--x:75%">$3k</span><span style="--x:100%">$4k</span></div><i></i></div>
+        <ul class="cg-rows" style="--step:25%">
+          <li style="--a:20%;--b:87.5%;--n:0"><div class="cg-l"><b>General liability</b><small>$1M / $2M limits</small></div><div class="cg-t"><span class="cg-bar"></span><span class="cg-ext"></span></div><b class="cg-v">$800–$3,500</b><p class="cg-w"><span class="cg-hi"><i aria-hidden="true"></i>Roofers and other high-risk trades often pay $3,000–$15,000+, off this scale.</span> Price moves with trade and revenue.</p></li>
+          <li style="--a:37.5%;--b:75%;--n:1"><div class="cg-l"><b>Commercial auto</b><small>per vehicle</small></div><div class="cg-t"><span class="cg-bar"></span></div><b class="cg-v">$1,500–$3,000</b><p class="cg-w">Vehicle type, drivers and driving radius.</p></li>
+          <li style="--a:10%;--b:37.5%;--n:2"><div class="cg-l"><b>Commercial umbrella</b><small>per $1M of extra cover</small></div><div class="cg-t"><span class="cg-bar"></span></div><b class="cg-v">$400–$1,500</b><p class="cg-w">Depends on your liability and auto limits underneath.</p></li>
+          <li style="--a:2.5%;--b:7.5%;--n:3"><div class="cg-l"><b>Blanket additional insured</b><small>add-on</small></div><div class="cg-t"><span class="cg-bar"></span></div><b class="cg-v">$100–$300</b><p class="cg-w">Carrier and contract wording.</p></li>
+        </ul>
+      </figure>
+
+      <figure class="cg-panel rv" style="--i:1">
+        <figcaption><span class="cg-tag" aria-hidden="true">%</span><div><h3>Percentage of your payroll or job</h3><p>Grows with the size of your crew or project</p></div></figcaption>
+        <div class="cg-axis" aria-hidden="true" style="--step:33.333%"><i></i><div class="cg-sc"><span style="--x:0%">0%</span><span style="--x:33.333%">10%</span><span style="--x:66.667%">20%</span><span style="--x:100%">30%</span></div><i></i></div>
+        <ul class="cg-rows" style="--step:33.333%">
+          <li style="--a:10%;--b:100%;--n:0"><div class="cg-l"><b>Workers' comp</b><small>of payroll</small></div><div class="cg-t"><span class="cg-bar"></span></div><b class="cg-v">3%–30%</b><p class="cg-w"><span class="cg-eg">On $100,000 of payroll: $3,000–$30,000 a year.</span> Trade class code and safety record.</p></li>
+          <li style="--a:3.333%;--b:13.333%;--n:1"><div class="cg-l"><b>Builders risk</b><small>of project budget</small></div><div class="cg-t"><span class="cg-bar"></span></div><b class="cg-v">1%–4%</b><p class="cg-w"><span class="cg-eg">On a $500,000 project: $5,000–$20,000.</span> Ground-up frame costs more.</p></li>
+          <li style="--a:3.333%;--b:10%;--n:2"><div class="cg-l"><b>Performance &amp; payment bonds</b><small>of contract value</small></div><div class="cg-t"><span class="cg-bar"></span></div><b class="cg-v">1%–3%</b><p class="cg-w"><span class="cg-eg">On a $500,000 contract: $5,000–$15,000.</span> Your credit and business financials.</p></li>
+        </ul>
+      </figure>
     </div>
-    <p class="note">Ranges carried over from the current website; the agency to confirm before launch.</p>
+    <p class="note">Ranges carried over from the current website; the agency to confirm before launch. Examples are simple math on those ranges, not quotes.</p>
   </div>
 </section>
 
